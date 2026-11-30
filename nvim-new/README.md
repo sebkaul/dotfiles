@@ -61,13 +61,14 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
     │   ├── options.lua    editor options (vim.o / vim.opt)
     │   ├── keymaps.lua    leader key and general keymaps
     │   ├── autocmds.lua   autocommands (highlight on yank, ...)
-    │   └── lsp.lua        vim.lsp.enable, diagnostics, LspAttach keymaps
+    │   ├── lsp.lua        vim.lsp.enable, diagnostics, LspAttach keymaps
+    │   └── float.lua      module: a program in a centered floating terminal
     └── plugins/           one file per plugin: vim.pack.add + setup + its keys
         ├── init.lua       require()s the files below, in order
         ├── colorscheme.lua  tokyonight (first, so the rest uses it)
         ├── treesitter.lua
         ├── fzf.lua        fzf-lua + <leader>f… keys
-        ├── files.lua      mini.files + <leader>ee
+        ├── files.lua      <leader>ee = yazi in a float (oil, mini.files kept commented out)
         ├── animate.lua    mini.animate (scroll only)
         ├── pairs.lua      mini.pairs
         ├── whichkey.lua   which-key: key hints popup, <leader> group names

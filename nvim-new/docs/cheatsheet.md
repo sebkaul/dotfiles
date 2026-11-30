@@ -18,7 +18,7 @@ The daily loop: find a file, move around, edit, copy, switch, repeat.
 |---|---|
 | `<leader>ff` | Find a file by name |
 | `<leader>fs` | Search text in the whole project |
-| `<leader>ee` | File explorer (`h` back, `l` in, **Enter** open + close, `q` quit) |
+| `<leader>ee` | File explorer: yazi in a float. **Enter** opens the file (PDF → zathura, image → imv), `q` quits |
 | `<leader><leader>` | Jump to the previous file, and back again |
 | `Ctrl+o` / `Ctrl+i` | Back / forward through where you've been |
 | `Ctrl+d` / `Ctrl+u` | 12 lines down / up, cursor stays centered (`zz`) |
@@ -124,20 +124,16 @@ isn't attached yet: that's Vim's fallback (`man`).
 | `:q!` | Quit and throw away changes |
 | `:e!` | Reload the file from disk, discarding changes |
 | `:enew` | New empty, unnamed buffer |
-| `<leader>ee` then `o`, name, `Esc`, `=`, `y` | Create a file in the explorer; only then Enter opens it |
+| `<leader>ee` then `a`, name, Enter | Create a file in yazi |
 | `<Tab>` after `:e ` | Complete file and folder names |
 
 `%` stands for the current file name in any `:` command (`:!python %` runs it).
 
-## Inside the explorer (`<leader>ee`)
+## Inside the explorer (`<leader>ee`, yazi)
 
-| Keys | What it does |
-|---|---|
-| `h` / `l` | Out of / into a folder (`l` on a file opens it, explorer stays) |
-| **Enter** | Open file and close the explorer |
-| `<BS>` | Back to where you started |
-| `g?` | All keys |
-| Edit like text, then **`=`** (before Enter!) | `o` new file (`name/` = folder), retype to rename, `dd` delete (to trash), `yy`/`p` copy, `dd`/`p` move |
+Normal yazi keys: `h`/`l` out/in, `a` create (`name/` = folder), `r` rename,
+`d` trash, `y`/`x`/`p` copy/cut/paste, `/` search, `~` or `F1` all keys.
+**Enter** on a file closes yazi and opens it in nv (PDF/image in their app).
 
 ## Inside the fuzzy finder popup
 

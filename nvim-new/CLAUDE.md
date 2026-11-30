@@ -112,10 +112,18 @@ Update this section at the end of every session.
 - **For #26 (statusline/theme):** the user noticed the inconsistency that
   `[diagnostics off]` is persistent but format-off only notifies. Build a
   proper statusline then (both indicators, maybe git branch).
-- **Open question 2026-11-27:** user wants the explorer centered and with git
-  status icons (old config: nvim-tree had them). Options given: yazi in a
-  float (same pattern as lazygit, git.yazi plugin) vs. keep mini.files and
-  add ~50 lines (centering + git extmarks).
+- **Explorer switched to yazi 2026-11-30:** `<leader>ee` runs yazi in
+  `--chooser-file` mode through the shared `lua/config/float.lua` module
+  (also used by lazygit). Chosen file: PDF → zathura, image → imv (via
+  `file --mime-type`; xdg default for PDF is brave, so not vim.ui.open),
+  else `:edit`. mini.files kept commented out (user wants to be able to go
+  back). Lesson: lua_ls flags undefined *globals* but not typo'd *fields*
+  (`vim.fn.fnameescaoe`); use `K` on new names.
+- **Pending: git status in yazi** (git.yazi plugin, lives in `../yazi`):
+  `ya pkg add yazi-rs/plugins:git`, `init.lua` with `require("git"):setup()`,
+  two `[[plugin.prepend_fetchers]]` in yazi.toml. Instructions given, user
+  hasn't done it yet. Decide whether `plugins/` gets committed or ignored
+  (package.toml is enough to reinstall with `ya pkg install`).
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.
