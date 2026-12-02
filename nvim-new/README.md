@@ -62,7 +62,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
     │   ├── keymaps.lua    leader key and general keymaps
     │   ├── autocmds.lua   autocommands (highlight on yank, ...)
     │   ├── lsp.lua        vim.lsp.enable, diagnostics, LspAttach keymaps
-    │   └── float.lua      module: a program in a centered floating terminal
+    │   ├── float.lua      module: centered floats (M.window, M.open for programs)
+    │   └── todo.lua       personal todo list in a float, <leader>T
     └── plugins/           one file per plugin: vim.pack.add + setup + its keys
         ├── init.lua       require()s the files below, in order
         ├── colorscheme.lua  tokyonight (first, so the rest uses it)
@@ -245,6 +246,13 @@ no plugin: `ruff server` is just one more `lsp/` file. In `LspAttach`,
 how problems are shown; the statusline flag is `%{% expr %}` with
 `v:lua.` calling Lua from Vimscript. lua_ls warns about unknown *globals*,
 not about misspelled *fields* (`vim.fn.x`): use `K` on new names.
+
+*Todo list (2026-12-02):* `lua/config/todo.lua`, about 50 lines, no plugin.
+A file-level `local win` remembers the window between key presses;
+`bufadd` + `bufload` open a file without showing it in the current window;
+Lua patterns need `%` before `- [ ]` (`%- %[x%]`); `vim.deep_equal` avoids
+rewriting an unchanged buffer. The list lives in `stdpath("data")`
+(`~/.local/share/nvim-new/todo.md`), outside the repo.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a

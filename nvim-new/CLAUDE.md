@@ -129,6 +129,11 @@ Update this section at the end of every session.
 - **Undotree done 2026-12-02:** `:packadd nvim.undotree`, `<leader>u`.
   The user pressed `o` in yazi expecting "create" (mini.files habit); in yazi
   `a` creates, `o` opens. Kept yazi's keys.
+- **Todo list done 2026-12-02:** `lua/config/todo.lua` (no plugin), `<leader>T`,
+  file in `~/.local/share/nvim-new/todo.md` (not in git; could move to the
+  private repo if the user wants it synced). `float.lua` now has
+  `M.window(buf, size)`. The `row = lines - width` bug came back once when
+  retyping; watch for it.
 - **Next options:** #26 statusline + theme (+ wishlist: LaTeX, images,
   dadbod, render-markdown), #27 C, #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code

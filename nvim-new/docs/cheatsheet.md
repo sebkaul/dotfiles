@@ -58,6 +58,7 @@ The daily loop: find a file, move around, edit, copy, switch, repeat.
 | `<leader>+` / `<leader>-` | Increment / decrement the number under the cursor |
 | `<C-r>0` (insert/`:`) | Insert the last yank while typing |
 | `:reg` | Show what's in every register |
+| `<leader>T` | Your todo list (Enter = done/undone, done moves down, `o` = new item, `q` = save + close) |
 | `<leader>u` | Undo tree: `j`/`k` in it moves the file through every past state, branches too |
 | `g-` / `g+` | Step back / forward through *all* undo states, even branches `Ctrl+r` can't reach |
 | `:earlier 5m` / `:later 5m` | The file as it was 5 minutes ago / back again (`10s`, `1h`, `1f` = one save) |
