@@ -58,6 +58,7 @@ The daily loop: find a file, move around, edit, copy, switch, repeat.
 | `<leader>+` / `<leader>-` | Increment / decrement the number under the cursor |
 | `<C-r>0` (insert/`:`) | Insert the last yank while typing |
 | `:reg` | Show what's in every register |
+| `<leader>u` | Undo tree: `j`/`k` in it moves the file through every past state, branches too |
 | `g-` / `g+` | Step back / forward through *all* undo states, even branches `Ctrl+r` can't reach |
 | `:earlier 5m` / `:later 5m` | The file as it was 5 minutes ago / back again (`10s`, `1h`, `1f` = one save) |
 
@@ -136,7 +137,7 @@ isn't attached yet: that's Vim's fallback (`man`).
 | `:q!` | Quit and throw away changes |
 | `:e!` | Reload the file from disk, discarding changes |
 | `:enew` | New empty, unnamed buffer |
-| `<leader>ee` then `a`, name, Enter | Create a file in yazi |
+| `<leader>ee` then `a`, name, Enter, Enter | Create a file in yazi, then open it (`name/` = folder; `o` *opens*, it doesn't create) |
 | `<Tab>` after `:e ` | Complete file and folder names |
 
 `%` stands for the current file name in any `:` command (`:!python %` runs it).

@@ -73,7 +73,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
         ├── pairs.lua      mini.pairs
         ├── whichkey.lua   which-key: key hints popup, <leader> group names
         ├── format.lua     conform.nvim: format on save, <leader>cf, <leader>of toggle
-        └── git.lua        gitsigns (]h/[h, <leader>g…), lazygit float on <leader>gg
+        ├── git.lua        gitsigns (]h/[h, <leader>g…), lazygit float on <leader>gg
+        └── undotree.lua   built-in undotree (:packadd), <leader>u
 ```
 
 Next to it: `CLAUDE.md` (working notes and current status, for Claude
@@ -124,7 +125,7 @@ and issue when we get there.
 | LaTeX: live compile + PDF | VimTeX + latexmk + zathura (SyncTeX)                | zathura is VimTeX's recommended Linux viewer; needs `latexmk` (`texlive-binextra`); `texlab` LSP for completion |
 | Images in Neovim          | snacks.nvim `image` (kitty graphics protocol)       | Ghostty supports it; inside tmux needs `allow-passthrough`. GIFs show as a still frame                          |
 | Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
-| Undo history tree         | built-in `nvim.undotree` (`:packadd nvim.undotree`) | Ships with Neovim 0.12, no plugin                                                                               |
+| ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
 | Markdown rendering        | render-markdown.nvim                                | Headings, tables, checkboxes rendered in the buffer                                                             |
 | Real statusline           | built-in `statusline` (step 12)                     | Both "off" flags (`[diagnostics off]` is shown, `<leader>of` only notifies), maybe git branch                    |
 

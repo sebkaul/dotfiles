@@ -126,7 +126,11 @@ Update this section at the end of every session.
   added to triggerCharacters (not for marksman/texlab/tinymist),
   completeopt menuone,noselect,popup. `<Tab>` expr map: accept (first item if
   none selected) / snippet jump / Tab. No plugin, no buffer words.
-- **Next options:** undotree (wishlist), #26 statusline/theme, #27 C.
+- **Undotree done 2026-12-02:** `:packadd nvim.undotree`, `<leader>u`.
+  The user pressed `o` in yazi expecting "create" (mini.files habit); in yazi
+  `a` creates, `o` opens. Kept yazi's keys.
+- **Next options:** #26 statusline + theme (+ wishlist: LaTeX, images,
+  dadbod, render-markdown), #27 C, #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.
