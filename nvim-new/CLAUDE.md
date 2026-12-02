@@ -119,11 +119,12 @@ Update this section at the end of every session.
   else `:edit`. mini.files kept commented out (user wants to be able to go
   back). Lesson: lua_ls flags undefined *globals* but not typo'd *fields*
   (`vim.fn.fnameescaoe`); use `K` on new names.
-- **Pending: git status in yazi** (git.yazi plugin, lives in `../yazi`):
-  `ya pkg add yazi-rs/plugins:git`, `init.lua` with `require("git"):setup()`,
-  two `[[plugin.prepend_fetchers]]` in yazi.toml. Instructions given, user
-  hasn't done it yet. Decide whether `plugins/` gets committed or ignored
-  (package.toml is enough to reinstall with `ya pkg install`).
+- **Git status in yazi done 2026-12-02** (in `../yazi`): git.yazi via
+  `package.toml` + `init.lua` + two prepend_fetchers. `plugins/` is
+  gitignored; `ya pkg install` restores it. #25 (git) is complete.
+- **Next options:** undotree (wishlist), completion for names (#23; the
+  user hit typo'd field names lua_ls can't catch), #26 statusline/theme,
+  #27 C.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.

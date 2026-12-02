@@ -1,23 +1,13 @@
 [opener]
-zathura = [
-    { run = 'zathura %s1', orphan = true }
-]
+zathura = [{ run = 'zathura %s1', orphan = true }]
 
-imv = [
-    { run = 'imv %s', orphan = true }
-]
+imv = [{ run = 'imv %s', orphan = true }]
 
-nvim = [
-    { run = 'nvim %s', block = true }
-]
+nvim = [{ run = 'nvim %s', block = true }]
 
-calibre = [
-    { run = 'ebook-viewer %s1', orphan = true }
-]
+calibre = [{ run = 'ebook-viewer %s1', orphan = true }]
 
-mpvv = [
-    { run = 'mpvv %s', block = true }
-]
+mpvv = [{ run = 'mpvv %s', block = true }]
 
 [open]
 rules = [
@@ -27,3 +17,14 @@ rules = [
     { mime = "video/*", use = "mpvv" },
     { url = "*", use = "nvim" },
 ]
+
+# git.yazi: show each file's git status (needs init.lua + `ya pkg add yazi-rs/plugins:git`)
+[[plugin.prepend_fetchers]]
+url = "*"
+run = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url = "*/"
+run = "git"
+group = "git"

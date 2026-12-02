@@ -38,6 +38,9 @@ hypr/.config/hypr/workspaces.conf
 # tmux plugins — installed at runtime by TPM (prefix + I)
 tmux/.config/tmux/plugins/
 
+# yazi plugins — reinstall from package.toml with `ya pkg install`
+yazi/.config/yazi/plugins/
+
 # backup files
 *.bak
 
