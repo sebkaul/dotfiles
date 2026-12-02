@@ -75,6 +75,18 @@ A *hunk* = one block of changed lines, marked in the sign column.
 | `<leader>gd` | Diff the whole file against the last commit |
 | `<leader>gg` | Lazygit in a floating window (`q` closes it) |
 
+## Completion (insert mode, code only)
+
+The menu opens by itself while typing a name (never in Markdown/LaTeX text).
+
+| Keys | What it does |
+|---|---|
+| `Tab` | Accept (the first name if none is highlighted); in an inserted function: next field; else a normal Tab |
+| `Shift+Tab` | Previous field of an inserted function |
+| `Ctrl+n` / `Ctrl+p` | Next / previous name |
+| `Ctrl+y` | Accept the highlighted name |
+| `Ctrl+e` | Close the menu (then `Tab` is a real Tab) |
+
 ## Search and replace
 
 | Keys | What it does |

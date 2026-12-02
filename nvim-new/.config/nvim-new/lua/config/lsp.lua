@@ -64,5 +64,37 @@ vim.api.nvim_create_autocmd("LspAttach", {
         if client and client.name == "ruff" then
             client.server_capabilities.hoverProvider = false
         end
+        -- Completion popup: names from the language server, never plain words.
+        -- Servers only open it after their own trigger characters ("." ":");
+        -- adding the letters makes it open while typing a name.
+        local prose = { marksman = true, texlab = true, tinymist = true }
+        if client and client:supports_method("textDocument/completion") then
+            if not prose[client.name] then
+                local provider = client.server_capabilities.completionProvider
+                local triggers = provider.triggerCharacters or {}
+                for char in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_"):gmatch(".") do
+                    table.insert(triggers, char)
+                end
+                provider.triggerCharacters = triggers
+            end
+            vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+        end
     end,
 })
+
+-- Tab: accept the completion (first name if none is highlighted),
+-- else: jump to the next field of an inserted function
+-- else: a normal Tab.
+-- Replaces Neovim's default Tab (which only did the snippet jump).
+vim.keymap.set("i", "<Tab>", function()
+    if vim.fn.pumvisible() == 1 then
+        if vim.fn.complete_info({ "selected" }).selected == -1 then
+            return "<C-n><C-y>" -- nothing highlighted yet: take the first
+        end
+        return "<C-y>"
+    end
+    if vim.snippet.active({ direction = 1 }) then
+        return "<Cmd>lua vim.snippet.jump(1)<CR>"
+    end
+    return "<Tab>"
+end, { expr = true, desc = "Accept completion / next field / Tab" })

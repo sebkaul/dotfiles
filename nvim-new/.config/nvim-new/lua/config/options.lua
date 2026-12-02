@@ -67,3 +67,9 @@ o.timeoutlen = 400 -- ms to wait for the rest of a key sequence (default 1000)
 --   autoindent = true, backspace = "indent,eol,start",
 --   termguicolors = true (auto-detected), background = "dark" (auto-detected)
 -- Also dropped: `g:netrw_liststyle` - netrw is replaced by the file explorer (#20).
+
+-- Completion menu -------------------------------------------------------------
+-- menuone:  show the menu even when only one name fits
+-- noselect: don't pick anything until you do (Enter stays a plain new line)
+-- popup:    show the docs of the highlighted name next to the menu
+opt.completeopt = { "menuone", "noselect", "popup" }

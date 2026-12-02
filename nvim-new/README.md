@@ -105,7 +105,7 @@ message.
 | 6    | [#20](https://github.com/sebkaul/dotfiles/issues/20) | Floating file explorer               | ✅                             |
 | 7    | [#21](https://github.com/sebkaul/dotfiles/issues/21) | Moving between files + tmux          | ✅                             |
 | 8    | [#22](https://github.com/sebkaul/dotfiles/issues/22) | LSP                                  | ✅                             |
-| 9    | [#23](https://github.com/sebkaul/dotfiles/issues/23) | Completion + snippets                | 🚧 autopairs done, popup later |
+| 9    | [#23](https://github.com/sebkaul/dotfiles/issues/23) | Completion + snippets                | ✅ names only (LSP), Tab       |
 | 10   | [#24](https://github.com/sebkaul/dotfiles/issues/24) | Diagnostics, formatting, linting     | ✅                             |
 | 11   | [#25](https://github.com/sebkaul/dotfiles/issues/25) | Git integration                      | ✅ gitsigns, lazygit + yazi floats |
 | 12   | [#26](https://github.com/sebkaul/dotfiles/issues/26) | UI polish + extras review            |                                |
@@ -127,7 +127,6 @@ and issue when we get there.
 | Undo history tree         | built-in `nvim.undotree` (`:packadd nvim.undotree`) | Ships with Neovim 0.12, no plugin                                                                               |
 | Markdown rendering        | render-markdown.nvim                                | Headings, tables, checkboxes rendered in the buffer                                                             |
 | Real statusline           | built-in `statusline` (step 12)                     | Both "off" flags (`[diagnostics off]` is shown, `<leader>of` only notifies), maybe git branch                    |
-| Completion for names      | step 9, popup only for code names                   | lua_ls can't catch typo'd fields (`vim.fn.fnameescaoe`); picking from a list can. No word suggestions in text   |
 
 ### Before merging
 
@@ -215,7 +214,7 @@ connects; `{ buffer = args.buf }` makes a keymap exist only in that buffer.
 Defaults: `K`, `grr`, `grn`, `gra`, `gri`, `gO`, `]d`/`[d`. Without a server,
 `K` falls back to `man` and `gd` is Vim's plain "find local declaration".
 
-**9 – Autopairs (completion popup postponed).** mini.pairs closes `( [ { " '`
+**9 – Autopairs and completion.** mini.pairs closes `( [ { " '`
 as you type, steps over a closing bracket you type yourself, and Enter between
 a pair puts the cursor on an indented empty line. Insert mode has its own
 events: `CursorMoved` fires only in normal mode, `CursorMovedI` in insert
@@ -223,6 +222,14 @@ mode; an autocmd can listen to both with `{ "CursorMoved", "CursorMovedI" }`.
 `for _, name in ipairs(list) do ... end` loops over a list. In Lua only
 `false` and `nil` are false, so `vim.fn.executable(...)` (returns 0/1) needs
 `== 1`.
+*Completion (2026-12-02):* built-in `vim.lsp.completion.enable(true, client.id,
+buf, { autotrigger = true })` in `LspAttach`, names from the server only. It
+opens on the server's `triggerCharacters`, so the letters are added to that
+list (`("abc..."):gmatch(".")` loops over characters); prose servers
+(marksman, texlab, tinymist) are skipped via a set table (`prose[name]`).
+`client:supports_method(...)`: the colon passes `client` itself (a method).
+`<Tab>` is an **expr mapping** (`{ expr = true }`): the function *returns keys*
+(`"<C-y>"`), which Neovim then types. `completeopt = menuone,noselect,popup`.
 
 **10 – Formatting and linting.** A formatter is a program per language
 (stylua, ruff, prettier, shfmt); conform.nvim runs it on `BufWritePre`, and

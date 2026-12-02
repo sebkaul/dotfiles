@@ -122,9 +122,11 @@ Update this section at the end of every session.
 - **Git status in yazi done 2026-12-02** (in `../yazi`): git.yazi via
   `package.toml` + `init.lua` + two prepend_fetchers. `plugins/` is
   gitignored; `ya pkg install` restores it. #25 (git) is complete.
-- **Next options:** undotree (wishlist), completion for names (#23; the
-  user hit typo'd field names lua_ls can't catch), #26 statusline/theme,
-  #27 C.
+- **#23 done 2026-12-02:** built-in LSP completion, names only, letters
+  added to triggerCharacters (not for marksman/texlab/tinymist),
+  completeopt menuone,noselect,popup. `<Tab>` expr map: accept (first item if
+  none selected) / snippet jump / Tab. No plugin, no buffer words.
+- **Next options:** undotree (wishlist), #26 statusline/theme, #27 C.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.
