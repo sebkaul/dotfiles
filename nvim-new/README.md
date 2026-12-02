@@ -107,7 +107,7 @@ message.
 | 8    | [#22](https://github.com/sebkaul/dotfiles/issues/22) | LSP                                  | ✅                             |
 | 9    | [#23](https://github.com/sebkaul/dotfiles/issues/23) | Completion + snippets                | 🚧 autopairs done, popup later |
 | 10   | [#24](https://github.com/sebkaul/dotfiles/issues/24) | Diagnostics, formatting, linting     | ✅                             |
-| 11   | [#25](https://github.com/sebkaul/dotfiles/issues/25) | Git integration                      |                                |
+| 11   | [#25](https://github.com/sebkaul/dotfiles/issues/25) | Git integration                      | ✅ gitsigns, lazygit + yazi floats |
 | 12   | [#26](https://github.com/sebkaul/dotfiles/issues/26) | UI polish + extras review            |                                |
 | 13   | [#27](https://github.com/sebkaul/dotfiles/issues/27) | C support                            |                                |
 | 14   | [#28](https://github.com/sebkaul/dotfiles/issues/28) | Cutover: replace the old config      |                                |
