@@ -126,6 +126,14 @@ and issue when we get there.
 | Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
 | Undo history tree         | built-in `nvim.undotree` (`:packadd nvim.undotree`) | Ships with Neovim 0.12, no plugin                                                                               |
 | Markdown rendering        | render-markdown.nvim                                | Headings, tables, checkboxes rendered in the buffer                                                             |
+| Real statusline           | built-in `statusline` (step 12)                     | Both "off" flags (`[diagnostics off]` is shown, `<leader>of` only notifies), maybe git branch                    |
+| Completion for names      | step 9, popup only for code names                   | lua_ls can't catch typo'd fields (`vim.fn.fnameescaoe`); picking from a list can. No word suggestions in text   |
+
+### Before merging
+
+- Delete `lua/plugins/plugins.lua` (the old combined file; nothing loads it).
+- One PR for #13 with `Closes #14` … `Closes #28`, merged with **"Create a
+  merge commit"**, not squash, so every day's commits stay on the GitHub graph.
 
 ## Lua and Neovim notes, by step
 
@@ -181,6 +189,9 @@ wrong group is silently ignored. `if not files.close() then files.open(...) end`
 is a toggle. Removing a plugin: drop its URL, restart, `vim.pack.del({ "name" })`.
 Watch out for `␣` (non-breaking space, AltGr+Space on the Norwegian layout):
 Lua treats it as a name, not whitespace.
+*Later (2026-11-30):* replaced by **yazi in a floating terminal** (step 11),
+for real yazi with its openers and git status; mini.files and oil stay
+commented out in `files.lua`, so going back means removing the `--`.
 
 **7a – Splits.** `<C-w>` is Vim's window-command key (`<C-w>h` = go to the
 left window), so `map("n", "<C-h>", "<C-w>h")` makes it a single key. Load
@@ -212,6 +223,32 @@ mode; an autocmd can listen to both with `{ "CursorMoved", "CursorMovedI" }`.
 `for _, name in ipairs(list) do ... end` loops over a list. In Lua only
 `false` and `nil` are false, so `vim.fn.executable(...)` (returns 0/1) needs
 `== 1`.
+
+**10 – Formatting and linting.** A formatter is a program per language
+(stylua, ruff, prettier, shfmt); conform.nvim runs it on `BufWritePre`, and
+falls back to the language server (`lsp_format = "fallback"`) for C, Rust, Go,
+TOML. `format_on_save` can be a *function*: returning nothing skips that save,
+which is how `<leader>of` works (`vim.g.disable_autoformat`, a global variable).
+Settings for one tool live in its own file (`.stylua.toml`). Ignore comments
+are per tool (`-- stylua: ignore`, `# fmt: skip`, `# noqa: F401`). Linting needs
+no plugin: `ruff server` is just one more `lsp/` file. In `LspAttach`,
+`vim.lsp.get_client_by_id(args.data.client_id)` gives the server object;
+`client and client.name` guards against `nil`. `vim.diagnostic.config` sets
+how problems are shown; the statusline flag is `%{% expr %}` with
+`v:lua.` calling Lua from Vimscript. lua_ls warns about unknown *globals*,
+not about misspelled *fields* (`vim.fn.x`): use `K` on new names.
+
+**11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
+lines) in the sign column. A function with arguments as a keymap needs a
+wrapper: `function() gs.nav_hunk("next") end`, or it runs once at startup.
+lazygit and yazi run in a **terminal buffer** (`jobstart(cmd, { term = true })`)
+inside a **floating window** (`nvim_open_win` with `relative = "editor"`);
+`on_exit` closes it. Both share `lua/config/float.lua`, a **module**:
+`local M = {}`, functions as `M.open`, `return M` at the end, and
+`require("config.float")` hands back `M`. yazi runs in chooser mode
+(`--chooser-file`): nv reads the chosen path, asks `file --mime-type` what it
+is, and opens PDFs/images with `vim.system({ app, path }, { detach = true })`.
+`mime:match("^(%w+)/")` is a Lua pattern (`%w` letter/digit, `%W` the opposite).
 
 ## Checking things
 
