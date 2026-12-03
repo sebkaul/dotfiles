@@ -119,7 +119,7 @@ isn't attached yet: that's Vim's fallback (`man`).
 | `Ctrl+s` (insert) | Show function parameters while typing a call |
 | `<leader>cf` | Format the file (or the selection). Happens on every `:w` anyway |
 | `:noautocmd w` | Save once *without* formatting (skips all save autocmds) |
-| `<leader>of` | Toggle format on save (until restart) |
+| `<leader>of` | Toggle format on save (until restart; statusline says `[format off]`) |
 | `-- stylua: ignore` | Above a statement: stylua leaves it alone. Ruff: `# fmt: skip`, prettier: `// prettier-ignore` |
 | `:ConformInfo` | Which formatter runs for this file, and is it installed |
 

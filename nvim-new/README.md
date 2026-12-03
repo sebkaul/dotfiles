@@ -63,7 +63,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
     │   ├── autocmds.lua   autocommands (highlight on yank, ...)
     │   ├── lsp.lua        vim.lsp.enable, diagnostics, LspAttach keymaps
     │   ├── float.lua      module: centered floats (M.window, M.open for programs)
-    │   └── todo.lua       personal todo list in a float, <leader>T
+    │   ├── todo.lua       personal todo list in a float, <leader>T
+    │   └── statusline.lua our own statusline: branch, file, off-flags, counts
     └── plugins/           one file per plugin: vim.pack.add + setup + its keys
         ├── init.lua       require()s the files below, in order
         ├── colorscheme.lua  tokyonight (first, so the rest uses it)
@@ -128,7 +129,7 @@ and issue when we get there.
 | Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
 | ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
 | Markdown rendering        | render-markdown.nvim                                | Headings, tables, checkboxes rendered in the buffer                                                             |
-| Real statusline           | built-in `statusline` (step 12)                     | Both "off" flags (`[diagnostics off]` is shown, `<leader>of` only notifies), maybe git branch                    |
+| ~~Real statusline~~ ✅   | built-in `statusline` (2026-12-03)                  | `lua/config/statusline.lua`: git branch, file, `[diagnostics off]` / `[format off]`, counts. More colors with the theme |
 
 ### Before merging
 
@@ -253,6 +254,16 @@ A file-level `local win` remembers the window between key presses;
 Lua patterns need `%` before `- [ ]` (`%- %[x%]`); `vim.deep_equal` avoids
 rewriting an unchanged buffer. The list lives in `stdpath("data")`
 (`~/.local/share/nvim-new/todo.md`), outside the repo.
+
+*Statusline (2026-12-03):* `statusline = "%!v:lua.require'config.statusline'.render()"`.
+`%!` = evaluate this and show the result, on every redraw. `render()` builds
+a list with `table.insert` and joins it with `table.concat` (the usual way
+to build a string in pieces); `%`-codes in the result still work (`%f`,
+`%=`, `%#Group#…%*`). `%!` runs in the current window, so
+`vim.g.statusline_winid` says which window is being drawn. `vim.b[buf]`
+reads another buffer's variables (gitsigns' `gitsigns_head`). `"\u{e725}"`
+is a Unicode escape (LuaJIT supports it). Gotcha met: `T#` instead of `%#`
+prints the color code as text.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a

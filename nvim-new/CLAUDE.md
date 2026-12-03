@@ -134,8 +134,12 @@ Update this section at the end of every session.
   private repo if the user wants it synced). `float.lua` now has
   `M.window(buf, size)`. The `row = lines - width` bug came back once when
   retyping; watch for it.
-- **Next options:** #26 statusline + theme (+ wishlist: LaTeX, images,
-  dadbod, render-markdown), #27 C, #28 cutover.
+- **#26 part 1, statusline done 2026-12-03:** `lua/config/statusline.lua`
+  (`%!` + `render()`), branch, file, both off-flags, diagnostic counts,
+  line:col. `<leader>of` no longer notifies. The user wants **more colors**
+  in it (branch, bold file, maybe a mode block): do that with the theme.
+- **Next options:** #26 part 2 theme (+ statusline colors), part 3
+  wishlist (LaTeX, images, dadbod, render-markdown), #27 C, #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.

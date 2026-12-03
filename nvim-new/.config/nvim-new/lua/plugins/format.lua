@@ -45,5 +45,5 @@ local map = vim.keymap.set
 map({ "n", "x" }, "<leader>cf", conform.format, { desc = "Format file (or selection)" })
 map("n", "<leader>of", function()
     vim.g.disable_autoformat = not vim.g.disable_autoformat
-    vim.notify("Format on save: " .. (vim.g.disable_autoformat and "off" or "on"))
+    vim.cmd.redrawstatus()
 end, { desc = "Toggle format on save" })
