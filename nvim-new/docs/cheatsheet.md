@@ -90,6 +90,17 @@ The menu opens by itself while typing a name (never in Markdown/LaTeX text).
 | `Ctrl+y` | Accept the highlighted name |
 | `Ctrl+e` | Close the menu (then `Tab` is a real Tab) |
 
+## LaTeX (VimTeX, only in .tex files, `\` = localleader)
+
+| Keys | What it does |
+|---|---|
+| `\ll` | Start/stop building on every save (zathura opens) |
+| `\lv` | Show the cursor's spot in zathura. Ctrl+click in zathura jumps back |
+| `\le` | Error list |
+| `\lt` | Table of contents |
+| `\lc` | Delete build leftovers (`.aux`, `.log`, ...) |
+| `cie` / `dse` | Change inside / delete surrounding environment (`\begin...\end`) |
+
 ## Search and replace
 
 | Keys | What it does |

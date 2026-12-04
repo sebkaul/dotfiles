@@ -144,8 +144,11 @@ Update this section at the end of every session.
 - **Theme (part 2), user's wishes:** rework the theme, more statusline
   colors, and maybe switch themes *dynamically* (time of day, system
   dark/light, per project/filetype). Ask which conditions.
-- **Next options:** part 3 continues: LaTeX (VimTeX + zathura), images,
-  dadbod; part 2 theme; #27 C; #28 cutover.
+- **LaTeX done 2026-12-04:** VimTeX + zathura (`lua/plugins/latex.lua`),
+  defaults only; everything worked incl. Ctrl+click. The user will tune it
+  when they move off Overleaf. latexmk came with `texlive-binextra`.
+- **Next options:** part 3: images (Ghostty), dadbod; part 2 theme;
+  #27 C; #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.

@@ -61,6 +61,15 @@ lazygit
 yazi
 file
 
+# LaTeX (lua/plugins/latex.lua): VimTeX builds with latexmk (in binextra),
+# zathura shows the PDF (mupdf backend, with SyncTeX for Ctrl+click)
+texlive-basic
+texlive-latex
+texlive-latexrecommended
+texlive-binextra
+zathura
+zathura-pdf-mupdf
+
 # Formatters (lua/plugins/format.lua)
 stylua
 ruff

@@ -77,7 +77,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
         ├── format.lua     conform.nvim: format on save, <leader>cf, <leader>of toggle
         ├── git.lua        gitsigns (]h/[h, <leader>g…), lazygit float on <leader>gg
         ├── undotree.lua   built-in undotree (:packadd), <leader>u
-        └── markdown.lua   render-markdown: Markdown drawn in the buffer, <leader>om
+        ├── markdown.lua   render-markdown: Markdown drawn in the buffer, <leader>om
+        └── latex.lua      VimTeX: build on save, zathura, \ll \lv \le
 ```
 
 Next to it: `CLAUDE.md` (working notes and current status, for Claude
@@ -125,7 +126,7 @@ and issue when we get there.
 | ------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | ~~Key hints popup~~ ✅    | which-key.nvim (2026-11-20)                         | Shows the next possible keys after `<leader>`, `g`, `z`, `"`, ...                                               |
 | Theme rework              | `:FzfLua colorschemes` to preview candidates        | Goes with step 12; maybe match Ghostty / tmux (nord)                                                            |
-| LaTeX: live compile + PDF | VimTeX + latexmk + zathura (SyncTeX)                | zathura is VimTeX's recommended Linux viewer; needs `latexmk` (`texlive-binextra`); `texlab` LSP for completion |
+| ~~LaTeX live preview~~ ✅ | VimTeX + zathura (2026-12-04)                       | `\ll` build on save, `\lv` forward search, Ctrl+click in zathura jumps back. Tune when leaving Overleaf |
 | Images in Neovim          | snacks.nvim `image` (kitty graphics protocol)       | Ghostty supports it; inside tmux needs `allow-passthrough`. GIFs show as a still frame                          |
 | Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
 | ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
@@ -273,6 +274,12 @@ attaches when the filetype is set and draws into windows showing the
 buffer, so the todo float must open *before* `bufload` (otherwise it
 stayed raw). Headless tests: `-c` commands run before `VimEnter`, so
 plugins that start on `VimEnter` need a `vim.defer_fn` test script.
+
+*VimTeX (2026-12-04):* a Vimscript plugin, so no `setup()`: it reads
+`vim.g.vimtex_*` variables (`g:` in Vimscript) when it starts, so they are
+set before `vim.pack.add`. `<localleader>` (`\`) is the prefix for keys that
+exist only in one filetype. latexmk reruns pdflatex as often as needed;
+SyncTeX links PDF positions to source lines (forward/inverse search).
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a
