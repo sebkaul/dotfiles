@@ -45,9 +45,9 @@ local function toggle_window()
         return
     end
     local buf = vim.fn.bufadd(path) -- a buffer for the file (created on first save)
+    win = float.window(buf, 0.6) -- show it first: render-markdown draws into visible windows
     vim.fn.bufload(buf) -- read the file into it
     vim.bo[buf].filetype = "markdown"
-    win = float.window(buf, 0.6)
 
     -- Keys that only exist in this buffer.
     local opts = { buffer = buf }

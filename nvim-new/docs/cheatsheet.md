@@ -53,6 +53,7 @@ The daily loop: find a file, move around, edit, copy, switch, repeat.
 | `<leader>fh` | Search Neovim's help |
 | `<leader>fj` | Searchable jumplist |
 | `<leader>ow` | Toggle line wrap (Markdown, text, commit messages wrap automatically) |
+| `<leader>om` | Markdown: rendered (headings, checkboxes, tables) / raw text. Cursor line is always raw |
 | `gj` / `gk` | Down / up one *screen* line inside a wrapped line |
 | `zz` / `zt` / `zb` | Put the cursor line in the middle / top / bottom of the screen |
 | `<leader>+` / `<leader>-` | Increment / decrement the number under the cursor |

@@ -76,7 +76,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
         ├── whichkey.lua   which-key: key hints popup, <leader> group names
         ├── format.lua     conform.nvim: format on save, <leader>cf, <leader>of toggle
         ├── git.lua        gitsigns (]h/[h, <leader>g…), lazygit float on <leader>gg
-        └── undotree.lua   built-in undotree (:packadd), <leader>u
+        ├── undotree.lua   built-in undotree (:packadd), <leader>u
+        └── markdown.lua   render-markdown: Markdown drawn in the buffer, <leader>om
 ```
 
 Next to it: `CLAUDE.md` (working notes and current status, for Claude
@@ -128,7 +129,7 @@ and issue when we get there.
 | Images in Neovim          | snacks.nvim `image` (kitty graphics protocol)       | Ghostty supports it; inside tmux needs `allow-passthrough`. GIFs show as a still frame                          |
 | Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
 | ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
-| Markdown rendering        | render-markdown.nvim                                | Headings, tables, checkboxes rendered in the buffer                                                             |
+| ~~Markdown rendering~~ ✅ | render-markdown.nvim (2026-12-04)                   | `<leader>om` toggles. Also renders the todo list's checkboxes |
 | ~~Real statusline~~ ✅   | built-in `statusline` (2026-12-03)                  | `lua/config/statusline.lua`: git branch, file, `[diagnostics off]` / `[format off]`, counts. More colors with the theme |
 
 ### Before merging
@@ -264,6 +265,14 @@ to build a string in pieces); `%`-codes in the result still work (`%f`,
 reads another buffer's variables (gitsigns' `gitsigns_head`). `"\u{e725}"`
 is a Unicode escape (LuaJIT supports it). Gotcha met: `T#` instead of `%#`
 prints the color code as text.
+
+*render-markdown (2026-12-04):* the file is never changed. Treesitter
+(the `markdown` parsers ship with Neovim) finds headings, tables, checkboxes;
+**extmarks** draw on top and *conceal* the raw characters. The plugin
+attaches when the filetype is set and draws into windows showing the
+buffer, so the todo float must open *before* `bufload` (otherwise it
+stayed raw). Headless tests: `-c` commands run before `VimEnter`, so
+plugins that start on `VimEnter` need a `vim.defer_fn` test script.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a

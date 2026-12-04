@@ -138,8 +138,14 @@ Update this section at the end of every session.
   (`%!` + `render()`), branch, file, both off-flags, diagnostic counts,
   line:col. `<leader>of` no longer notifies. The user wants **more colors**
   in it (branch, bold file, maybe a mode block): do that with the theme.
-- **Next options:** #26 part 2 theme (+ statusline colors), part 3
-  wishlist (LaTeX, images, dadbod, render-markdown), #27 C, #28 cutover.
+- **#26 part 3, render-markdown done 2026-12-04** (`lua/plugins/markdown.lua`,
+  `<leader>om`). Todo float now opens before `bufload` so it renders.
+  The todo file stays local (outside the repo); user is fine with that.
+- **Theme (part 2), user's wishes:** rework the theme, more statusline
+  colors, and maybe switch themes *dynamically* (time of day, system
+  dark/light, per project/filetype). Ask which conditions.
+- **Next options:** part 3 continues: LaTeX (VimTeX + zathura), images,
+  dadbod; part 2 theme; #27 C; #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.
