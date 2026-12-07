@@ -78,7 +78,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
         ├── git.lua        gitsigns (]h/[h, <leader>g…), lazygit float on <leader>gg
         ├── undotree.lua   built-in undotree (:packadd), <leader>u
         ├── markdown.lua   render-markdown: Markdown drawn in the buffer, <leader>om
-        └── latex.lua      VimTeX: build on save, zathura, \ll \lv \le
+        ├── latex.lua      VimTeX: build on save, zathura, \ll \lv \le
+        └── image.lua      snacks.nvim image: pictures in Ghostty
 ```
 
 Next to it: `CLAUDE.md` (working notes and current status, for Claude
@@ -127,7 +128,7 @@ and issue when we get there.
 | ~~Key hints popup~~ ✅    | which-key.nvim (2026-11-20)                         | Shows the next possible keys after `<leader>`, `g`, `z`, `"`, ...                                               |
 | Theme rework              | `:FzfLua colorschemes` to preview candidates        | Goes with step 12; maybe match Ghostty / tmux (nord)                                                            |
 | ~~LaTeX live preview~~ ✅ | VimTeX + zathura (2026-12-04)                       | `\ll` build on save, `\lv` forward search, Ctrl+click in zathura jumps back. Tune when leaving Overleaf |
-| Images in Neovim          | snacks.nvim `image` (kitty graphics protocol)       | Ghostty supports it; inside tmux needs `allow-passthrough`. GIFs show as a still frame                          |
+| Images in Neovim (½) | snacks.nvim `image` (2026-12-07) | nv side done. **Pending:** `set -gq allow-passthrough on` in tmux.conf, then test. GIFs show as a still frame |
 | Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
 | ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
 | ~~Markdown rendering~~ ✅ | render-markdown.nvim (2026-12-04)                   | `<leader>om` toggles. Also renders the todo list's checkboxes |
@@ -280,6 +281,12 @@ plugins that start on `VimEnter` need a `vim.defer_fn` test script.
 set before `vim.pack.add`. `<localleader>` (`\`) is the prefix for keys that
 exist only in one filetype. latexmk reruns pdflatex as often as needed;
 SyncTeX links PDF positions to source lines (forward/inverse search).
+
+*Images (2026-12-07):* Ghostty speaks the **kitty graphics protocol**: image
+bytes inside an escape sequence, drawn as pixels over a block of cells.
+snacks.nvim is a bundle of ~30 modules, all off until `enabled = true`;
+only `image` is on. ImageMagick converts other formats to PNG. tmux
+drops unknown escape sequences unless `allow-passthrough` is on.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a

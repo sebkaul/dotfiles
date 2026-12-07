@@ -70,6 +70,9 @@ texlive-binextra
 zathura
 zathura-pdf-mupdf
 
+# Images (lua/plugins/image.lua): snacks.image converts formats with `magick`
+imagemagick
+
 # Formatters (lua/plugins/format.lua)
 stylua
 ruff
