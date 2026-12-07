@@ -40,6 +40,14 @@
       "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
+    "vim-dadbod": {
+      "rev": "6d1d41da4873a445c5605f2005ad2c68c99d8770",
+      "src": "https://github.com/tpope/vim-dadbod"
+    },
+    "vim-dadbod-ui": {
+      "rev": "0295f0360f9f6eace055a4897e1b288ac1a6722d",
+      "src": "https://github.com/kristijanhusak/vim-dadbod-ui"
+    },
     "vimtex": {
       "rev": "2448688ea2b1cb734a2cb2e9e2d9e4dfc8df603c",
       "src": "https://github.com/lervag/vimtex"

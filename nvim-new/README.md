@@ -79,7 +79,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
         ├── undotree.lua   built-in undotree (:packadd), <leader>u
         ├── markdown.lua   render-markdown: Markdown drawn in the buffer, <leader>om
         ├── latex.lua      VimTeX: build on save, zathura, \ll \lv \le
-        └── image.lua      snacks.nvim image: pictures in Ghostty
+        ├── image.lua      snacks.nvim image: pictures in Ghostty
+        └── database.lua   vim-dadbod + UI: SQL in nv, <leader>D
 ```
 
 Next to it: `CLAUDE.md` (working notes and current status, for Claude
@@ -129,7 +130,7 @@ and issue when we get there.
 | Theme rework              | `:FzfLua colorschemes` to preview candidates        | Goes with step 12; maybe match Ghostty / tmux (nord)                                                            |
 | ~~LaTeX live preview~~ ✅ | VimTeX + zathura (2026-12-04)                       | `\ll` build on save, `\lv` forward search, Ctrl+click in zathura jumps back. Tune when leaving Overleaf |
 | ~~Images in Neovim~~ ✅ | snacks.nvim `image` (2026-12-07) | Pictures in Ghostty; tmux needs `allow-passthrough on` (in tmux.conf). GIFs show as a still frame |
-| Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
+| ~~Databases~~ ✅ | vim-dadbod + vim-dadbod-ui (2026-12-07) | `<leader>D` sidebar; connections saved in `~/.local/share/db_ui` (outside git) |
 | ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
 | ~~Markdown rendering~~ ✅ | render-markdown.nvim (2026-12-04)                   | `<leader>om` toggles. Also renders the todo list's checkboxes |
 | ~~Real statusline~~ ✅   | built-in `statusline` (2026-12-03)                  | `lua/config/statusline.lua`: git branch, file, `[diagnostics off]` / `[format off]`, counts. More colors with the theme |
@@ -287,6 +288,11 @@ bytes inside an escape sequence, drawn as pixels over a block of cells.
 snacks.nvim is a bundle of ~30 modules, all off until `enabled = true`;
 only `image` is on. ImageMagick converts other formats to PNG. tmux
 drops unknown escape sequences unless `allow-passthrough` is on.
+
+*dadbod (2026-12-07):* runs SQL through the normal CLI client and shows the
+result in a split. Two plugins in one `vim.pack.add`. Vimscript again, so
+settings are `vim.g` variables set first. `List` only *opens* the query
+unless `db_ui_auto_execute_table_helpers = 1`; saving a query buffer runs it.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a

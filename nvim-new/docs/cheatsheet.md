@@ -101,6 +101,16 @@ The menu opens by itself while typing a name (never in Markdown/LaTeX text).
 | `\lc` | Delete build leftovers (`.aux`, `.log`, ...) |
 | `cie` / `dse` | Change inside / delete surrounding environment (`\begin...\end`) |
 
+## Databases (`<leader>D`, dadbod-ui sidebar)
+
+| Keys | What it does |
+|---|---|
+| `<leader>D` | Open / close the sidebar |
+| `A` | Add a connection (`sqlite:/path/file.db`, `mysql://user:pass@host/db`) |
+| `o` / `Enter` | Expand, or open a table helper (`List` runs `SELECT *` right away) |
+| `:w` in a query buffer | Run the query; result opens in a split below |
+| `d` / `r` | Delete / rename the item under the cursor |
+
 ## Search and replace
 
 | Keys | What it does |

@@ -149,7 +149,11 @@ Update this section at the end of every session.
   when they move off Overleaf. latexmk came with `texlive-binextra`.
 - **Images done 2026-12-07:** `lua/plugins/image.lua` (snacks.nvim, only
   `image` enabled) + `allow-passthrough on` in `tmux/.config/tmux/tmux.conf`.
-- **Next options:** part 3 dadbod (last wishlist item); part 2 theme;
+- **dadbod done 2026-12-07** (`lua/plugins/database.lua`, `<leader>D`,
+  auto-execute table helpers). Part 3 / wishlist complete. In progress:
+  user wants `o` in the sidebar to open but keep the cursor there (Enter
+  still jumps): FileType `dbui` autocmd with a buffer-local `o`.
+- **Next options:** part 2 theme (+ statusline colors, dynamic themes);
   #27 C; #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with

@@ -73,6 +73,10 @@ zathura-pdf-mupdf
 # Images (lua/plugins/image.lua): snacks.image converts formats with `magick`
 imagemagick
 
+# Databases (lua/plugins/database.lua): dadbod calls the normal CLI clients
+sqlite
+mariadb-clients
+
 # Formatters (lua/plugins/format.lua)
 stylua
 ruff
