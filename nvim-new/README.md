@@ -128,7 +128,7 @@ and issue when we get there.
 | ~~Key hints popup~~ ✅    | which-key.nvim (2026-11-20)                         | Shows the next possible keys after `<leader>`, `g`, `z`, `"`, ...                                               |
 | Theme rework              | `:FzfLua colorschemes` to preview candidates        | Goes with step 12; maybe match Ghostty / tmux (nord)                                                            |
 | ~~LaTeX live preview~~ ✅ | VimTeX + zathura (2026-12-04)                       | `\ll` build on save, `\lv` forward search, Ctrl+click in zathura jumps back. Tune when leaving Overleaf |
-| Images in Neovim (½) | snacks.nvim `image` (2026-12-07) | nv side done. **Pending:** `set -gq allow-passthrough on` in tmux.conf, then test. GIFs show as a still frame |
+| ~~Images in Neovim~~ ✅ | snacks.nvim `image` (2026-12-07) | Pictures in Ghostty; tmux needs `allow-passthrough on` (in tmux.conf). GIFs show as a still frame |
 | Databases                 | vim-dadbod + vim-dadbod-ui                          | Browse schemas/tables and run queries in Neovim; or a TUI (harlequin, lazysql) in a tmux pane                   |
 | ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
 | ~~Markdown rendering~~ ✅ | render-markdown.nvim (2026-12-04)                   | `<leader>om` toggles. Also renders the todo list's checkboxes |

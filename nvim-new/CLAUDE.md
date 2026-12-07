@@ -147,12 +147,9 @@ Update this section at the end of every session.
 - **LaTeX done 2026-12-04:** VimTeX + zathura (`lua/plugins/latex.lua`),
   defaults only; everything worked incl. Ctrl+click. The user will tune it
   when they move off Overleaf. latexmk came with `texlive-binextra`.
-- **Images, nv side committed 2026-12-07:** `lua/plugins/image.lua`
-  (snacks.nvim, only `image` enabled). **Still pending:** the user hasn't
-  added `set -gq allow-passthrough on` (+ `visual-activity off`) to
-  `tmux/.config/tmux/tmux.conf`, so images inside tmux are untested.
-  Ask about it first next session.
-- **Next options:** finish images (tmux); part 3 dadbod; part 2 theme;
+- **Images done 2026-12-07:** `lua/plugins/image.lua` (snacks.nvim, only
+  `image` enabled) + `allow-passthrough on` in `tmux/.config/tmux/tmux.conf`.
+- **Next options:** part 3 dadbod (last wishlist item); part 2 theme;
   #27 C; #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
