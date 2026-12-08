@@ -150,9 +150,9 @@ Update this section at the end of every session.
 - **Images done 2026-12-07:** `lua/plugins/image.lua` (snacks.nvim, only
   `image` enabled) + `allow-passthrough on` in `tmux/.config/tmux/tmux.conf`.
 - **dadbod done 2026-12-07** (`lua/plugins/database.lua`, `<leader>D`,
-  auto-execute table helpers). Part 3 / wishlist complete. In progress:
-  user wants `o` in the sidebar to open but keep the cursor there (Enter
-  still jumps): FileType `dbui` autocmd with a buffer-local `o`.
+  auto-execute table helpers). Part 3 / wishlist complete. `o` in the
+  sidebar opens but keeps the cursor there (FileType `dbui` autocmd,
+  feeds `<Plug>(DBUI_SelectLine)`); Enter still jumps. Done 2026-12-08.
 - **Next options:** part 2 theme (+ statusline colors, dynamic themes);
   #27 C; #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code

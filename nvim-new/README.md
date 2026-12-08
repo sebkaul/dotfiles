@@ -293,6 +293,9 @@ drops unknown escape sequences unless `allow-passthrough` is on.
 result in a split. Two plugins in one `vim.pack.add`. Vimscript again, so
 settings are `vim.g` variables set first. `List` only *opens* the query
 unless `db_ui_auto_execute_table_helpers = 1`; saving a query buffer runs it.
+A `FileType dbui` autocmd adds a buffer-local `o` that feeds the plugin's
+`<Plug>(DBUI_SelectLine)` (a named plugin action) with `nvim_feedkeys(..., "x")`
+(run now) and then returns to the sidebar window.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a

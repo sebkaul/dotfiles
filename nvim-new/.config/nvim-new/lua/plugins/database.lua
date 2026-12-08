@@ -11,3 +11,16 @@ vim.pack.add({
 })
 
 vim.keymap.set("n", "<leader>D", "<cmd>DBUIToggle<CR>", { desc = "Database UI" })
+
+-- In the sidebar: o opens but keeps the cursor here (step through with j/k + o);
+-- Enter still opens and jumps to the results.
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "dbui",
+    callback = function(args)
+        vim.keymap.set("n", "o", function()
+            local sidebar = vim.api.nvim_get_current_win()
+            vim.api.nvim_feedkeys(vim.keycode("<Plug>(DBUI_SelectLine)"), "x", false)
+            vim.api.nvim_set_current_win(sidebar)
+        end, { buffer = args.buf, desc = "Open, stay in sidebar" })
+    end,
+})

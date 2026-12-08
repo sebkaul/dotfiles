@@ -107,7 +107,8 @@ The menu opens by itself while typing a name (never in Markdown/LaTeX text).
 |---|---|
 | `<leader>D` | Open / close the sidebar |
 | `A` | Add a connection (`sqlite:/path/file.db`, `mysql://user:pass@host/db`) |
-| `o` / `Enter` | Expand, or open a table helper (`List` runs `SELECT *` right away) |
+| `o` | Expand, or open a table helper (`List` runs `SELECT *` right away); cursor **stays** in the sidebar |
+| `Enter` | Same, but the cursor jumps to the result |
 | `:w` in a query buffer | Run the query; result opens in a split below |
 | `d` / `r` | Delete / rename the item under the cursor |
 
