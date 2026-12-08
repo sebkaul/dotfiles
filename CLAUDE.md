@@ -16,6 +16,7 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each subdirectory i
 | `zathura` | `~/.config/zathura/` |
 | `git` | `~/.gitconfig` |
 | `lazygit` | `~/.config/lazygit/` |
+| `clang-format` | `~/.clang-format` (C/C++ style: LLVM, 4 spaces; clangd formats with it) |
 | `btop` | `~/.config/btop/` |
 | `mpv` | `~/.config/mpv/` |
 | `fastfetch` | `~/.config/fastfetch/` |
