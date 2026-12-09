@@ -8,6 +8,9 @@ function M.render()
     local buf = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
     local parts = {}
 
+    -- Project = the folder nv searches from (:pwd). Changed with <leader>cp.
+    table.insert(parts, "\u{f024b} " .. vim.fn.fnamemodify(vim.fn.getcwd(), ":t"))
+
     -- Git branch. gitsigns stores it per buffer (nil outside a repo).
     local branch = vim.b[buf].gitsigns_head
     if branch then

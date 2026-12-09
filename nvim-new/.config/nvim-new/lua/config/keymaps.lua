@@ -76,3 +76,34 @@ map("n", "<leader>ow", function()
     vim.wo.wrap = not vim.wo.wrap -- window-local, so only this window changes
     print("wrap: " .. tostring(vim.wo.wrap))
 end, { desc = "Toggle line wrap" })
+
+-- Working folder (:pwd): <leader>ff / fs search from there; the statusline shows it.
+-- Changed only by these keys, never automatically.
+-- <leader>cp: the file's project root = nearest folder up with one of these markers.
+-- Checked in this order, so inside a git repo the repo root wins.
+local root_markers = {
+    ".git",
+    "compile_flags.txt", -- C (clangd)
+    "compile_commands.json", -- C/C++ built with CMake
+    "CMakeLists.txt",
+    "Makefile",
+    "pyproject.toml", -- Python (uv)
+    "package.json", -- JavaScript / TypeScript
+    "Cargo.toml", -- Rust
+    "go.mod", -- Go
+}
+
+map("n", "<leader>cp", function()
+    local name = vim.api.nvim_buf_get_name(0)
+    local root = name ~= "" and vim.fs.root(vim.fn.resolve(name), root_markers)
+    if not root then
+        vim.notify("No project root found for this buffer", vim.log.levels.WARN)
+        return
+    end
+    vim.cmd.cd(root)
+end, { desc = "cd to project root" })
+
+-- <leader>c.: just the folder the file is in, no marker search ("." = here).
+map("n", "<leader>c.", function()
+    vim.cmd.cd(vim.fn.expand("%:p:h"))
+end, { desc = "cd to this file's folder" })

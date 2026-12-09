@@ -92,21 +92,21 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
     end,
 })
 
--- Follow the project: entering a file cd's to its project root
--- (the nearest folder up with one of these markers), so <leader>ff / fs search that project.
-local root_markers = { ".git", "compile_flags.txt", "compile_commands.json", "pyproject.toml" }
-
-vim.api.nvim_create_autocmd("BufEnter", {
-    group = vim.api.nvim_create_augroup("project_root", { clear = true }),
-    desc = "cd to the current file's project root",
-    callback = function(args)
-        local name = vim.api.nvim_buf_get_name(args.buf)
-        if vim.bo[args.buf].buftype ~= "" or name == "" then
-            return -- terminals, help, sidebars, unnamed buffers: leave cwd alone
-        end
-        local root = vim.fs.root(vim.fn.resolve(name), root_markers)
-        if root and root ~= vim.fn.getcwd() then
-            vim.cmd.cd(root)
-        end
-    end,
-})
+-- -- Follow the project: entering a file cd's to its project root
+-- -- (the nearest folder up with one of these markers), so <leader>ff / fs search that project.
+-- local root_markers = { ".git", "compile_flags.txt", "compile_commands.json", "pyproject.toml" }
+--
+-- vim.api.nvim_create_autocmd("BufEnter", {
+--     group = vim.api.nvim_create_augroup("project_root", { clear = true }),
+--     desc = "cd to the current file's project root",
+--     callback = function(args)
+--         local name = vim.api.nvim_buf_get_name(args.buf)
+--         if vim.bo[args.buf].buftype ~= "" or name == "" then
+--             return -- terminals, help, sidebars, unnamed buffers: leave cwd alone
+--         end
+--         local root = vim.fs.root(vim.fn.resolve(name), root_markers)
+--         if root and root ~= vim.fn.getcwd() then
+--             vim.cmd.cd(root)
+--         end
+--     end,
+-- })

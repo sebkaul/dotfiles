@@ -177,11 +177,16 @@ Normal yazi keys: `h`/`l` out/in, `a` create (`name/` = folder), `r` rename,
 
 ## Switching projects
 
-nv's folder (`:pwd`) follows the file you're in: it `cd`s to the nearest folder
-up with `.git`, `compile_flags.txt`, `compile_commands.json` or `pyproject.toml`.
-So switching files switches projects, and `<leader>ff`/`fs` search the current one.
-Switch with `<leader><leader>` (previous file), `<leader>fr` (recent), marks
-(`mC` … `'C`), `<leader>ec` (config).
+nv's working folder (`:pwd`, shown first in the statusline as `󰉋 name`) is where
+`<leader>ff`/`fs` search. It changes **only** with these keys:
+
+| Keys | What it does |
+|---|---|
+| `<leader>cp` | cd to the file's project root (nearest `.git`, `compile_flags.txt`, `Makefile`, `pyproject.toml`, `package.json`, ...) |
+| `<leader>c.` | cd to the folder the file is in |
+
+Switch files with `<leader><leader>`, `<leader>fr`, marks (`'C`), `<leader>ec`, then
+`<leader>cp`. Quitting nv leaves your shell where it was.
 
 ## Inside the fuzzy finder popup
 

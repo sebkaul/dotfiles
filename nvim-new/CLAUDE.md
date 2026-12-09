@@ -157,8 +157,9 @@ Update this section at the end of every session.
   `~/c-test` playground (hello.c + compile_flags.txt, not in git),
   `<leader>r` run key (`lua/config/run.lua`, C flags from compile_flags.txt),
   `<leader>ec` yazi in config folder. The user knows no C; keep C itself light.
-  Yazi Enter on a folder now browses into it (was netrw). cwd follows the
-  file (BufEnter -> project root) so switching files switches projects.
+  Yazi Enter on a folder now browses into it (was netrw). cwd changes only
+  on `<leader>cp` (project root) / `<leader>c.` (file's folder); the
+  automatic BufEnter version was too loose (user's call). Statusline shows it.
   Open in #27: maybe `:make`/quickfix; nvim-dap optional.
 - **Next options:** finish #27; part 2 theme (+ statusline colors,
   dynamic themes); #28 cutover.
