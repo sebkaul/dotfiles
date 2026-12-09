@@ -175,6 +175,14 @@ Normal yazi keys: `h`/`l` out/in, `a` create (`name/` = folder), `r` rename,
 **Enter** on a file closes yazi and opens it in nv (PDF/image in their app).
 **Enter** on a folder goes into it (same as `l`).
 
+## Switching projects
+
+nv's folder (`:pwd`) follows the file you're in: it `cd`s to the nearest folder
+up with `.git`, `compile_flags.txt`, `compile_commands.json` or `pyproject.toml`.
+So switching files switches projects, and `<leader>ff`/`fs` search the current one.
+Switch with `<leader><leader>` (previous file), `<leader>fr` (recent), marks
+(`mC` … `'C`), `<leader>ec` (config).
+
 ## Inside the fuzzy finder popup
 
 `Ctrl+j` / `Ctrl+k` move · Enter opens · `Ctrl+v` / `Ctrl+s` open in a split ·

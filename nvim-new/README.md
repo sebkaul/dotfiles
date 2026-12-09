@@ -307,6 +307,11 @@ line) tells clangd the flags; CMake projects generate `compile_commands.json`.
 `%s` + `template:format(file)`, C is a *function* (`type(x) == "function"`)
 that reads `compile_flags.txt` via `vim.fs.find(name, { upward = true })`, so
 gcc and clangd agree. Output in `botright 12new` + `jobstart(cmd, { term = true })`.
+*Project root (2026-12-09):* a `BufEnter` autocmd `cd`s to
+`vim.fs.root(resolve(file), markers)`; `resolve` follows the stow symlink,
+markers are in priority order. Skips `buftype ~= ""` (terminals, help,
+sidebars). Gotcha met: `"BuffEnter"` (invalid event) aborted `init.lua` at
+the autocmds line, so nothing after it loaded.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a
