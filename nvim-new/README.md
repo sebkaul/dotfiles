@@ -307,6 +307,9 @@ inside a **floating window** (`nvim_open_win` with `relative = "editor"`);
 `require("config.float")` hands back `M`. yazi runs in chooser mode
 (`--chooser-file`): nv reads the chosen path, asks `file --mime-type` what it
 is, and opens PDFs/images with `vim.system({ app, path }, { detach = true })`.
+`<leader>ec` (2026-12-09) calls `yazi(stdpath("config"))`: an optional
+parameter with `dir or <default>`, and a `function() ... end` wrapper so the
+argument is passed on each key press, not once at startup.
 `mime:match("^(%w+)/")` is a Lua pattern (`%w` letter/digit, `%W` the opposite).
 
 ## Checking things

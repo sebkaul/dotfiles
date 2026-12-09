@@ -48,9 +48,9 @@ local apps = {
     image = "imv", -- any image/... type
 }
 
-local function yazi()
+local function yazi(dir)
     local chosen = vim.fn.tempname() --a fresh, unused temp file path
-    local start = vim.api.nvim_buf_get_name(0) -- start at the current file...
+    local start = dir or vim.api.nvim_buf_get_name(0) -- start in dir if given, else in the current file...
     if start == "" then
         start = vim.fn.getcwd() -- ...or the current folder in an unnamed buffer
     end
@@ -73,3 +73,7 @@ local function yazi()
 end
 
 vim.keymap.set("n", "<leader>ee", yazi, { desc = "File explorer (yazi)" })
+
+vim.keymap.set("n", "<leader>ec", function()
+    yazi(vim.fn.stdpath("config"))
+end, { desc = "Explorer in nv config" })

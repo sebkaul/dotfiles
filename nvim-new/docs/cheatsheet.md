@@ -19,6 +19,7 @@ The daily loop: find a file, move around, edit, copy, switch, repeat.
 | `<leader>ff` | Find a file by name |
 | `<leader>fs` | Search text in the whole project |
 | `<leader>ee` | File explorer: yazi in a float. **Enter** opens the file (PDF → zathura, image → imv), `q` quits |
+| `<leader>ec` | Same, but starts in nv's config folder (to add or edit config files from anywhere) |
 | `<leader><leader>` | Jump to the previous file, and back again |
 | `Ctrl+o` / `Ctrl+i` | Back / forward through where you've been |
 | `Ctrl+d` / `Ctrl+u` | 12 lines down / up, cursor stays centered (`zz`) |
