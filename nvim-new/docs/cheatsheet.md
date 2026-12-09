@@ -173,6 +173,7 @@ isn't attached yet: that's Vim's fallback (`man`).
 Normal yazi keys: `h`/`l` out/in, `a` create (`name/` = folder), `r` rename,
 `d` trash, `y`/`x`/`p` copy/cut/paste, `/` search, `~` or `F1` all keys.
 **Enter** on a file closes yazi and opens it in nv (PDF/image in their app).
+**Enter** on a folder goes into it (same as `l`).
 
 ## Inside the fuzzy finder popup
 

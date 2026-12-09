@@ -321,6 +321,9 @@ is, and opens PDFs/images with `vim.system({ app, path }, { detach = true })`.
 `<leader>ec` (2026-12-09) calls `yazi(stdpath("config"))`: an optional
 parameter with `dir or <default>`, and a `function() ... end` wrapper so the
 argument is passed on each key press, not once at startup.
+In chooser mode yazi's Enter *chooses* a folder too, and `:edit folder` opened
+netrw; now a chosen folder reopens yazi inside it (`isdirectory`, and the
+function calls itself: `local function f` makes `f` visible in its own body).
 `mime:match("^(%w+)/")` is a Lua pattern (`%w` letter/digit, `%W` the opposite).
 
 ## Checking things

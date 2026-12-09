@@ -62,6 +62,11 @@ local function yazi(dir)
         local path = vim.fn.readfile(chosen)[1] -- first line = the chosen file
         vim.fn.delete(chosen)
 
+        if vim.fn.isdirectory(path) == 1 then
+            yazi(path) -- Enter on a folder: open yazi again inside it, keep browsing
+            return
+        end
+
         local mime = vim.trim(vim.fn.system({ "file", "-b", "--mime-type", path }))
         local app = apps[mime] or apps[mime:match("^(%w+)/")]
         if app then
