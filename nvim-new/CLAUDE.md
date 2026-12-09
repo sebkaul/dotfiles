@@ -153,8 +153,14 @@ Update this section at the end of every session.
   auto-execute table helpers). Part 3 / wishlist complete. `o` in the
   sidebar opens but keeps the cursor there (FileType `dbui` autocmd,
   feeds `<Plug>(DBUI_SelectLine)`); Enter still jumps. Done 2026-12-08.
-- **Next options:** part 2 theme (+ statusline colors, dynamic themes);
-  #27 C; #28 cutover.
+- **#27 C, 2026-12-09:** `~/.clang-format` package (LLVM, 4 spaces),
+  `~/c-test` playground (hello.c + compile_flags.txt, not in git),
+  `<leader>r` run key (`lua/config/run.lua`, C flags from compile_flags.txt),
+  `<leader>ec` yazi in config folder. The user knows no C; keep C itself light.
+  Open: yazi Enter on a *folder* chose it -> netrw (fix in progress);
+  maybe `:make`/quickfix; nvim-dap optional.
+- **Next options:** finish #27; part 2 theme (+ statusline colors,
+  dynamic themes); #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.

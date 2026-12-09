@@ -64,7 +64,8 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
     │   ├── lsp.lua        vim.lsp.enable, diagnostics, LspAttach keymaps
     │   ├── float.lua      module: centered floats (M.window, M.open for programs)
     │   ├── todo.lua       personal todo list in a float, <leader>T
-    │   └── statusline.lua our own statusline: branch, file, off-flags, counts
+    │   ├── statusline.lua our own statusline: branch, file, off-flags, counts
+    │   └── run.lua        <leader>r: save + run the file in a bottom terminal
     └── plugins/           one file per plugin: vim.pack.add + setup + its keys
         ├── init.lua       require()s the files below, in order
         ├── colorscheme.lua  tokyonight (first, so the rest uses it)
@@ -296,6 +297,16 @@ unless `db_ui_auto_execute_table_helpers = 1`; saving a query buffer runs it.
 A `FileType dbui` autocmd adds a buffer-local `o` that feeds the plugin's
 `<Plug>(DBUI_SelectLine)` (a named plugin action) with `nvim_feedkeys(..., "x")`
 (run now) and then returns to the sidebar window.
+
+**13 – C support.** clangd was already there (step 8). Formatting: clangd
+uses clang-format, default 2 spaces; `--fallback-style` only takes named
+styles, so a `~/.clang-format` (own stow package) sets 4. The nearest
+`.clang-format` up the folder tree wins. `compile_flags.txt` (one flag per
+line) tells clangd the flags; CMake projects generate `compile_commands.json`.
+`<leader>r` (`lua/config/run.lua`): a table filetype -> command; strings use
+`%s` + `template:format(file)`, C is a *function* (`type(x) == "function"`)
+that reads `compile_flags.txt` via `vim.fs.find(name, { upward = true })`, so
+gcc and clangd agree. Output in `botright 12new` + `jobstart(cmd, { term = true })`.
 
 **11 – Git and floating terminals.** gitsigns marks hunks (blocks of changed
 lines) in the sign column. A function with arguments as a keymap needs a
