@@ -161,8 +161,9 @@ Update this section at the end of every session.
   Yazi Enter on a folder now browses into it (was netrw). cwd changes only
   on `<leader>cp` (project root) / `<leader>c.` (file's folder); the
   automatic BufEnter version was too loose (user's call). Statusline shows it.
-  `<leader>m` build -> quickfix done 2026-12-10. nvim-dap: proposed to move
-  to the wishlist (user knows no C; maybe for Python later), not confirmed.
+  `<leader>m` build -> quickfix, `q` closes qf/help, done 2026-12-10.
+  nvim-dap moved to the README wishlist (user's call). **#27 complete.**
+- **Now: #26 part 2, theme** (user wants it next; db/C were niche QoL).
 - **Next options:** finish #27; part 2 theme (+ statusline colors,
   dynamic themes); #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code

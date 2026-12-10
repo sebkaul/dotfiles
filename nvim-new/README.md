@@ -116,8 +116,8 @@ message.
 | 9    | [#23](https://github.com/sebkaul/dotfiles/issues/23) | Completion + snippets                | ✅ names only (LSP), Tab       |
 | 10   | [#24](https://github.com/sebkaul/dotfiles/issues/24) | Diagnostics, formatting, linting     | ✅                             |
 | 11   | [#25](https://github.com/sebkaul/dotfiles/issues/25) | Git integration                      | ✅ gitsigns, lazygit + yazi floats |
-| 12   | [#26](https://github.com/sebkaul/dotfiles/issues/26) | UI polish + extras review            |                                |
-| 13   | [#27](https://github.com/sebkaul/dotfiles/issues/27) | C support                            |                                |
+| 12   | [#26](https://github.com/sebkaul/dotfiles/issues/26) | UI polish + extras review            | 🔨 extras ✅, theme next         |
+| 13   | [#27](https://github.com/sebkaul/dotfiles/issues/27) | C support                            | ✅ clangd, run/build keys; dap → wishlist |
 | 14   | [#28](https://github.com/sebkaul/dotfiles/issues/28) | Cutover: replace the old config      |                                |
 
 ### Wishlist (after the core steps, no issues yet)
@@ -129,6 +129,7 @@ and issue when we get there.
 | ------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | ~~Key hints popup~~ ✅    | which-key.nvim (2026-11-20)                         | Shows the next possible keys after `<leader>`, `g`, `z`, `"`, ...                                               |
 | Theme rework              | `:FzfLua colorschemes` to preview candidates        | Goes with step 12; maybe match Ghostty / tmux (nord)                                                            |
+| Debugger (DAP)            | nvim-dap + gdb (C) / debugpy (Python)               | Breakpoints, step, inspect variables. Moved out of #27 (2026-12-10); set up when actually needed, Python first |
 | ~~LaTeX live preview~~ ✅ | VimTeX + zathura (2026-12-04)                       | `\ll` build on save, `\lv` forward search, Ctrl+click in zathura jumps back. Tune when leaving Overleaf |
 | ~~Images in Neovim~~ ✅ | snacks.nvim `image` (2026-12-07) | Pictures in Ghostty; tmux needs `allow-passthrough on` (in tmux.conf). GIFs show as a still frame |
 | ~~Databases~~ ✅ | vim-dadbod + vim-dadbod-ui (2026-12-07) | `<leader>D` sidebar; connections saved in `~/.local/share/db_ui` (outside git) |
