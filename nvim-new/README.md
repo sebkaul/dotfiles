@@ -311,7 +311,12 @@ gcc and clangd agree. Output in `botright 12new` + `jobstart(cmd, { term = true 
 automatically; too loose (`gd` into a plugin's source cd'd into that plugin's
 git clone), so now only on keys: `<leader>cp` = `vim.fs.root(resolve(file),
 markers)` (markers in priority order, `.git` first), `<leader>c.` = `%:p:h`.
-Statusline shows `fnamemodify(getcwd(), ":t")`. Gotchas met: `"BuffEnter"`
+Statusline shows `fnamemodify(getcwd(), ":t")`.
+*Build (2026-12-10):* `<leader>m` = `silent make! | cwindow`. `makeprg` (buffer
+option) is gcc with `-fdiagnostics-plain-output` unless the cwd has a Makefile;
+`%` there is expanded by `:make`, not Lua. The **quickfix list** (file, line,
+message) is filled by `:make`, grep, fzf-lua; `]q`/`[q` walk it, `:cwindow`
+opens it only when it has entries and closes it when a build is clean. Gotchas met: `"BuffEnter"`
 (invalid event) and `map` used in autocmds.lua (a `local` exists only in its
 own file) each aborted `init.lua`, so nothing after that line loaded.
 

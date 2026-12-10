@@ -35,3 +35,17 @@ local function run()
 end
 
 vim.keymap.set("n", "<leader>r", run, { desc = "Run current file" })
+
+-- <leader>m: build only. Errors and warnings go into the quickfix list
+-- (]q / [q jump between them, Enter in the list jumps to one).
+-- A Makefile in the cwd is used as is;
+-- otherwise C files get gcc with the same flags as <leader>r.
+local function make()
+    vim.cmd.write()
+    if vim.bo.filetype == "c" and vim.fn.filereadable("Makefile") == 0 then
+        vim.bo.makeprg = "gcc -fdiagnostics-plain-output " .. c_flags() .. " % -o /tmp/nv-run"
+    end
+    vim.cmd("silent make! | cwindow")
+end
+
+vim.keymap.set("n", "<leader>m", make, { desc = "Build (errors to quickfix)" })
