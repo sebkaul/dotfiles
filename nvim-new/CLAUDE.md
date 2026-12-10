@@ -52,7 +52,8 @@ Update this section at the end of every session.
   in keymaps.lua. Split done 2026-11-20 (user did it): `lua/plugins/<name>.lua`,
   each with its own `vim.pack.add` + setup + keys, loaded in order by
   `lua/plugins/init.lua`. A new plugin = new file + one line in that list.
-  The old combined file sits at `lua/plugins/plugins.lua`, unused (not in the
+  (`plugins.lua`, the old combined file, was deleted by the user 2026-12-09.)
+  The old combined file sat at `lua/plugins/plugins.lua`, unused (not in the
   init.lua list); the user may delete it.
 - Step 6 done (#20): mini.files replaced oil (oil removed with
   `vim.pack.del`; the user keeps the commented-out oil block, their call).

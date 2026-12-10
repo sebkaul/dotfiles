@@ -110,3 +110,13 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
 --         end
 --     end,
 -- })
+
+-- q closes "read-only" windows: the quickfix list and help pages,
+-- like it already does in the <leader>r output and the todo list.
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "qf", "help" },
+    desc = "q closes quickfix and help windows",
+    callback = function(args)
+        vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = args.buf, desc = "Close window" })
+    end,
+})

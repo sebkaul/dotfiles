@@ -144,7 +144,7 @@ isn't attached yet: that's Vim's fallback (`man`).
 | `<leader>r` | Save and run the file in a split below (Python `uv run`, C gcc + run, Lua, sh). `q` closes, `i` to type input |
 | `<leader>m` | Build only (C: gcc, or `make` if the cwd has a Makefile). Warnings/errors go to the quickfix list, which opens only if there are any |
 | `]q` / `[q` | Next / previous quickfix entry (Enter in the list jumps too) |
-| `:cclose` / `Ctrl+w c` | Close the quickfix list (`:copen` reopens it) |
+| `q` (in the list) / `:ccl` (anywhere) | Close the quickfix list (`:copen` reopens it). `q` also closes help windows |
 | `<leader>cf` | Format the file (or the selection). Happens on every `:w` anyway |
 | `:noautocmd w` | Save once *without* formatting (skips all save autocmds) |
 | `<leader>of` | Toggle format on save (until restart; statusline says `[format off]`) |

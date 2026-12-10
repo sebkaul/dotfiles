@@ -138,7 +138,7 @@ and issue when we get there.
 
 ### Before merging
 
-- Delete `lua/plugins/plugins.lua` (the old combined file; nothing loads it).
+- ~~Delete `lua/plugins/plugins.lua`~~ ✅ (done 2026-12-09).
 - One PR for #13 with `Closes #14` … `Closes #28`, merged with **"Create a
   merge commit"**, not squash, so every day's commits stay on the GitHub graph.
 
@@ -316,7 +316,9 @@ Statusline shows `fnamemodify(getcwd(), ":t")`.
 option) is gcc with `-fdiagnostics-plain-output` unless the cwd has a Makefile;
 `%` there is expanded by `:make`, not Lua. The **quickfix list** (file, line,
 message) is filled by `:make`, grep, fzf-lua; `]q`/`[q` walk it, `:cwindow`
-opens it only when it has entries and closes it when a build is clean. Gotchas met: `"BuffEnter"`
+opens it only when it has entries and closes it when a build is clean.
+A `FileType` autocmd with `pattern = { "qf", "help" }` maps a buffer-local `q`
+to `<cmd>close<CR>`; `q` elsewhere still records macros. Gotchas met: `"BuffEnter"`
 (invalid event) and `map` used in autocmds.lua (a `local` exists only in its
 own file) each aborted `init.lua`, so nothing after that line loaded.
 
