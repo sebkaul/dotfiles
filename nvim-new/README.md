@@ -319,7 +319,16 @@ option) is gcc with `-fdiagnostics-plain-output` unless the cwd has a Makefile;
 message) is filled by `:make`, grep, fzf-lua; `]q`/`[q` walk it, `:cwindow`
 opens it only when it has entries and closes it when a build is clean.
 A `FileType` autocmd with `pattern = { "qf", "help" }` maps a buffer-local `q`
-to `<cmd>close<CR>`; `q` elsewhere still records macros. Gotchas met: `"BuffEnter"`
+to `<cmd>close<CR>`; `q` elsewhere still records macros.
+
+*Theme (2026-12-12):* five themes installed to compare (`<leader>ft` =
+`:FzfLua colorschemes`, live). `vim.pack.add` takes `{ src = url, name = ... }`
+when a repo has a bad folder name (`catppuccin/nvim`). Transparency for every
+theme: a `ColorScheme` autocmd copies each group (`nvim_get_hl`), drops `bg`,
+writes it back (`nvim_set_hl(0, name, {})` would wipe the text color too);
+linked groups are skipped. Tweaks live in that autocmd so theme switches keep
+them. Set it up *before* the `colorscheme` line. Live system-wide switching is
+issue #30; until then no hardcoded hex colors in our own UI. Gotchas met: `"BuffEnter"`
 (invalid event) and `map` used in autocmds.lua (a `local` exists only in its
 own file) each aborted `init.lua`, so nothing after that line loaded.
 

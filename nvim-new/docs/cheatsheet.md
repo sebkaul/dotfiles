@@ -52,6 +52,7 @@ The daily loop: find a file, move around, edit, copy, switch, repeat.
 | `<leader>sh` / `<leader>se` | Split horizontally / make splits equal |
 | `<leader>to` `tx` `tn` `tp` `tf` | Tab: new, close, next, previous, current file in new tab |
 | `<leader>fh` | Search Neovim's help |
+| `<leader>ft` | Themes: live preview while moving, Enter keeps one (this session), Esc goes back |
 | `<leader>fj` | Searchable jumplist |
 | `<leader>ow` | Toggle line wrap (Markdown, text, commit messages wrap automatically) |
 | `<leader>om` | Markdown: rendered (headings, checkboxes, tables) / raw text. Cursor line is always raw |
