@@ -163,7 +163,11 @@ Update this section at the end of every session.
   automatic BufEnter version was too loose (user's call). Statusline shows it.
   `<leader>m` build -> quickfix, `q` closes qf/help, done 2026-12-10.
   nvim-dap moved to the README wishlist (user's call). **#27 complete.**
-- **Now: #26 part 2, theme** (user wants it next; db/C were niche QoL).
+- **#26 part 2, theme (2026-12-10):** candidates installed for a live
+  comparison (`<leader>ft`), transparency via a `ColorScheme` autocmd for every
+  theme. Dynamic switching moved OUT to **issue #30** (system-wide live theming,
+  own branch `feat/30-system-theming`, not started; don't work on it here).
+  Rule meanwhile: no hardcoded hex colors in our UI; link to theme groups.
 - **Next options:** finish #27; part 2 theme (+ statusline colors,
   dynamic themes); #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
