@@ -12,6 +12,8 @@
 -- -- Unused code (e.g. a function not called yet) is dimmed as a whole block by default.
 -- -- Too loud while writing; the hint at the line end is enough.
 -- vim.api.nvim_set_hl(0, "DiagnosticUnnecessary", {})
+--
+--
 -- OLD ^^^^ (kept for reference, not loaded)
 
 -- Theme ------------------------------------------------------------------------------------

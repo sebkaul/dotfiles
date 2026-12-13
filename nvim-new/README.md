@@ -80,7 +80,7 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
         ├── undotree.lua   built-in undotree (:packadd), <leader>u
         ├── markdown.lua   render-markdown: Markdown drawn in the buffer, <leader>om
         ├── latex.lua      VimTeX: build on save, zathura, \ll \lv \le
-        ├── image.lua      snacks.nvim image: pictures in Ghostty
+        ├── snacks.lua     snacks.nvim: image (pictures in Ghostty), dashboard
         └── database.lua   vim-dadbod + UI: SQL in nv, <leader>D
 ```
 

@@ -70,8 +70,10 @@ texlive-binextra
 zathura
 zathura-pdf-mupdf
 
-# Images (lua/plugins/image.lua): snacks.image converts formats with `magick`
+# Images (lua/plugins/snacks.lua): snacks.image converts formats with `magick`
 imagemagick
+# Start page GIF (snacks dashboard): chafa draws it with colored characters
+chafa
 
 # Databases (lua/plugins/database.lua): dadbod calls the normal CLI clients
 sqlite

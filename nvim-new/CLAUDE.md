@@ -148,7 +148,7 @@ Update this section at the end of every session.
 - **LaTeX done 2026-12-04:** VimTeX + zathura (`lua/plugins/latex.lua`),
   defaults only; everything worked incl. Ctrl+click. The user will tune it
   when they move off Overleaf. latexmk came with `texlive-binextra`.
-- **Images done 2026-12-07:** `lua/plugins/image.lua` (snacks.nvim, only
+- **Images done 2026-12-07:** `lua/plugins/snacks.lua` (was image.lua; snacks.nvim, only
   `image` enabled) + `allow-passthrough on` in `tmux/.config/tmux/tmux.conf`.
 - **dadbod done 2026-12-07** (`lua/plugins/database.lua`, `<leader>D`,
   auto-execute table helpers). Part 3 / wishlist complete. `o` in the
