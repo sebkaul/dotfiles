@@ -48,11 +48,11 @@ require("snacks").setup({
                 -- | sed ...:         chafa jumps back to the top for every frame with
                 --                   "restore cursor" (ESC[u), which nv's terminal ignores; sed
                 --                   swaps it for "cursor to top-left" (ESC[H). -u = no buffering.
-                cmd = "chafa --probe off --animate on --format symbols --symbols vhalf --colors full --size 60x30 "
+                cmd = "chafa --probe off --animate on --format symbols --symbols vhalf --colors full --size 44x22 "
                     .. vim.fn.shellescape(vim.fn.stdpath("config") .. "/assets/dashboard.gif")
                     .. [[ | sed -u 's/\x1b\[u/\x1b[H/g']],
-                height = 30, -- rows the page reserves for it (same as --size)
-                width = 60,
+                height = 22, -- rows the page reserves for it (same as --size)
+                width = 44,
                 ttl = 0, -- no cache: a cached GIF would be one frozen frame
                 padding = 1,
             },
