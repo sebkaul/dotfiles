@@ -168,6 +168,12 @@ Update this section at the end of every session.
   theme. Dynamic switching moved OUT to **issue #30** (system-wide live theming,
   own branch `feat/30-system-theming`, not started; don't work on it here).
   Rule meanwhile: no hardcoded hex colors in our UI; link to theme groups.
+- **Start page done 2026-12-14** (snacks dashboard in `lua/plugins/snacks.lua`):
+  only the cat GIF (`assets/dashboard.gif`, shrunk to 465 KB) + keys + recent
+  files + projects. chafa needed `--probe off` (froze waiting for a terminal
+  reply) and `| sed` turning ESC[u into ESC[H (nv's terminal ignores restore
+  cursor, so frames piled up below). Real pixels can't animate: snacks.image
+  only shows frame `[0]` of a GIF.
 - **Next options:** finish #27; part 2 theme (+ statusline colors,
   dynamic themes); #28 cutover.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code

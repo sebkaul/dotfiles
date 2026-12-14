@@ -40,14 +40,22 @@ require("snacks").setup({
                 section = "terminal",
                 -- Animated GIF as colored characters (chafa). It lives in the config folder,
                 -- so it's in the dotfiles and on every machine.
-                cmd = "chafa --format symbols --size 40x15 "
-                    .. vim.fn.shellescape(vim.fn.stdpath("config") .. "/assets/dashboard.gif"),
-                height = 15, -- rows the page reserves for it (same as --size)
-                width = 40,
+                -- --probe off:      don't ask the terminal what it supports (nv's
+                --                   terminal never fully answers, so chafa froze on frame 1)
+                -- --symbols vhalf:  only half blocks (▀): 2 clean "pixels" per cell
+                -- --colors full:    true colors (nv tells jobs it has only 256)
+                -- --animate on:     keep animating, even though the output goes into a pipe
+                -- | sed ...:         chafa jumps back to the top for every frame with
+                --                   "restore cursor" (ESC[u), which nv's terminal ignores; sed
+                --                   swaps it for "cursor to top-left" (ESC[H). -u = no buffering.
+                cmd = "chafa --probe off --animate on --format symbols --symbols vhalf --colors full --size 60x30 "
+                    .. vim.fn.shellescape(vim.fn.stdpath("config") .. "/assets/dashboard.gif")
+                    .. [[ | sed -u 's/\x1b\[u/\x1b[H/g']],
+                height = 30, -- rows the page reserves for it (same as --size)
+                width = 60,
                 ttl = 0, -- no cache: a cached GIF would be one frozen frame
                 padding = 1,
             },
-            { section = "header" },
             { section = "keys", gap = 1, padding = 1 },
             { section = "recent_files", title = "Recent files", indent = 2, padding = 1 },
             { section = "projects", title = "Projects", indent = 2, padding = 1 },
