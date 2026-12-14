@@ -44,6 +44,9 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     group = vim.api.nvim_create_augroup("theme", { clear = true }),
     desc = "Transparent background + our tweaks, for every theme",
     callback = function()
+        -- Remember the theme's own background color before we remove it: things that
+        -- "fade out" (the start page lines) blend toward it.
+        vim.g.theme_bg = vim.api.nvim_get_hl(0, { name = "Normal" }).bg
         for _, name in ipairs(transparent) do
             local hl = vim.api.nvim_get_hl(0, { name = name })
             if not hl.link then -- a linked group just follows its target

@@ -169,13 +169,22 @@ Update this section at the end of every session.
   own branch `feat/30-system-theming`, not started; don't work on it here).
   Rule meanwhile: no hardcoded hex colors in our UI; link to theme groups.
 - **Start page done 2026-12-14** (snacks dashboard in `lua/plugins/snacks.lua`):
-  only the cat GIF (`assets/dashboard.gif`, shrunk to 465 KB) + keys + recent
-  files + projects. chafa needed `--probe off` (froze waiting for a terminal
-  reply) and `| sed` turning ESC[u into ESC[H (nv's terminal ignores restore
-  cursor, so frames piled up below). Real pixels can't animate: snacks.image
-  only shows frame `[0]` of a GIF.
-- **Next options:** finish #27; part 2 theme (+ statusline colors,
-  dynamic themes); #28 cutover.
+  cat GIF (`assets/dashboard.gif`: 120 px, full frames, transparent background,
+  `dispose=Background`), thick fading line, "NEOVIM" in ANSI Shadow (top row
+  cyan -> bottom row blue, shadow chars darker), recent files + projects (5
+  each) between dashed fading lines, keys as 2 compact rows pinned to the
+  bottom (`hidden = true` items + `key_rows`). `sections = { page }`: page()
+  computes the layout from the window height; the cat is left out when it
+  doesn't fit (needs ~50 lines). Fades blend theme groups toward
+  `vim.g.theme_bg` (saved in colorscheme.lua before transparency clears it).
+  chafa gotchas: `--probe off` (froze), `--animate on --duration inf` (pipe =
+  plays once), `| sed` ESC[u -> ESC[H (nv's terminal ignores restore cursor).
+  Real pixels can't animate: snacks.image only shows frame `[0]` of a GIF.
+  The user liked it ("pretty good"). Start page colors noted on #30.
+- **Plan (user, 2026-12-14): cutover (#28) next**, i.e. make nvim-new the
+  default nvim. The user mostly opens nv now just to commit something.
+- **Next options:** #28 cutover (planned next); statusline colors from
+  theme groups (#26 leftover).
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.

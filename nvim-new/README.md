@@ -291,6 +291,17 @@ snacks.nvim is a bundle of ~30 modules, all off until `enabled = true`;
 only `image` is on. ImageMagick converts other formats to PNG. tmux
 drops unknown escape sequences unless `allow-passthrough` is on.
 
+*Start page (2026-12-14):* the snacks `dashboard` module. `sections` can be a
+function: snacks calls `page(self)` on every resize, and it builds the page
+for `self._size.height` (the cat is left out when it doesn't fit, a gap pins
+the keys to the bottom). The GIF is a `terminal` section running chafa, which
+draws frames with colored half blocks; nv's terminal ignores "restore cursor",
+so `sed` rewrites it to "cursor home". The fading lines are one highlight group
+per column, each a mix (`blend`) of a theme color and the theme background,
+recomputed on `ColorScheme`. Lua: `pairs` walks a `name = value` table,
+`ipairs` a list; `#s` counts bytes, so `vim.fn.split(s, "\\zs")` is used to
+get characters; `x and a or b` is an if-else expression.
+
 *dadbod (2026-12-07):* runs SQL through the normal CLI client and shows the
 result in a split. Two plugins in one `vim.pack.add`. Vimscript again, so
 settings are `vim.g` variables set first. `List` only *opens* the query
