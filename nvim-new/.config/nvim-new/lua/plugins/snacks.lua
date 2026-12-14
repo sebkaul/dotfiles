@@ -45,14 +45,16 @@ require("snacks").setup({
                 -- --symbols vhalf:  only half blocks (▀): 2 clean "pixels" per cell
                 -- --colors full:    true colors (nv tells jobs it has only 256)
                 -- --animate on:     keep animating, even though the output goes into a pipe
+                -- --duration inf:   loop forever (into a pipe, chafa plays it once)
                 -- | sed ...:         chafa jumps back to the top for every frame with
                 --                   "restore cursor" (ESC[u), which nv's terminal ignores; sed
                 --                   swaps it for "cursor to top-left" (ESC[H). -u = no buffering.
-                cmd = "chafa --probe off --animate on --format symbols --symbols vhalf --colors full --size 44x22 "
+                cmd = "chafa --probe off --animate on --duration inf --format symbols --symbols vhalf --colors full --size 44x22 "
                     .. vim.fn.shellescape(vim.fn.stdpath("config") .. "/assets/dashboard.gif")
                     .. [[ | sed -u 's/\x1b\[u/\x1b[H/g']],
                 height = 22, -- rows the page reserves for it (same as --size)
                 width = 44,
+                indent = 8, -- center it: the page is 60 wide (snacks default), (60 - 44) / 2
                 ttl = 0, -- no cache: a cached GIF would be one frozen frame
                 padding = 1,
             },
