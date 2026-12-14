@@ -12,15 +12,15 @@ require("snacks").setup({
     dashboard = {
         enabled = true,
         preset = {
---             header = [[
--- ███╗   ██╗██╗   ██╗
--- ████╗  ██║██║   ██║
--- ██╔██╗ ██║██║   ██║
--- ██║╚██╗██║╚██╗ ██╔╝
--- ██║ ╚████║ ╚████╔╝
--- ╚═╝  ╚═══╝  ╚═══╝ 
--- Sebastian Edition
--- ]],
+            --             header = [[
+            -- ███╗   ██╗██╗   ██╗
+            -- ████╗  ██║██║   ██║
+            -- ██╔██╗ ██║██║   ██║
+            -- ██║╚██╗██║╚██╗ ██╔╝
+            -- ██║ ╚████║ ╚████╔╝
+            -- ╚═╝  ╚═══╝  ╚═══╝
+            -- Sebastian Edition
+            -- ]],
             -- key = what to press on the start page. action ":..." runs a command;
             -- anything else is typed for you (<Space> = leader).
             keys = {
@@ -58,7 +58,7 @@ require("snacks").setup({
                 ttl = 0, -- no cache: a cached GIF would be one frozen frame
                 padding = 1,
             },
-            { section = "keys", gap = 1, padding = 1 },
+            { section = "keys", gap = 0, padding = 1 },
             { section = "recent_files", title = "Recent files", indent = 2, padding = 1 },
             { section = "projects", title = "Projects", indent = 2, padding = 1 },
         },
