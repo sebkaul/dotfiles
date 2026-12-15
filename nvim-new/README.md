@@ -64,7 +64,7 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
     │   ├── lsp.lua        vim.lsp.enable, diagnostics, LspAttach keymaps
     │   ├── float.lua      module: centered floats (M.window, M.open for programs)
     │   ├── todo.lua       personal todo list in a float, <leader>T
-    │   ├── statusline.lua our own statusline: branch, file, off-flags, counts
+    │   ├── statusline.lua our own statusline: mode pill, branch, file, off-flags, counts (theme colors)
     │   └── run.lua        <leader>r: save + run the file in a bottom terminal
     └── plugins/           one file per plugin: vim.pack.add + setup + its keys
         ├── init.lua       require()s the files below, in order
@@ -135,7 +135,7 @@ and issue when we get there.
 | ~~Databases~~ ✅ | vim-dadbod + vim-dadbod-ui (2026-12-07) | `<leader>D` sidebar; connections saved in `~/.local/share/db_ui` (outside git) |
 | ~~Undo history tree~~ ✅  | built-in `nvim.undotree` (2026-12-02)               | `<leader>u`. `:packadd` loads an optional package that ships with Neovim (`pack/dist/opt/`)                      |
 | ~~Markdown rendering~~ ✅ | render-markdown.nvim (2026-12-04)                   | `<leader>om` toggles. Also renders the todo list's checkboxes |
-| ~~Real statusline~~ ✅   | built-in `statusline` (2026-12-03)                  | `lua/config/statusline.lua`: git branch, file, `[diagnostics off]` / `[format off]`, counts. More colors with the theme |
+| ~~Real statusline~~ ✅   | built-in `statusline` (2026-12-03)                  | `lua/config/statusline.lua`: git branch, file, `[diagnostics off]` / `[format off]`, counts. Colors from theme groups (2026-12-15) |
 
 ### Before merging
 
@@ -270,6 +270,17 @@ to build a string in pieces); `%`-codes in the result still work (`%f`,
 reads another buffer's variables (gitsigns' `gitsigns_head`). `"\u{e725}"`
 is a Unicode escape (LuaJIT supports it). Gotcha met: `T#` instead of `%#`
 prints the color code as text.
+
+*Statusline colors (2026-12-15):* every color comes from a theme group via
+`nvim_get_hl(0, { name = ..., link = false }).fg`, so any theme fits. Own
+groups (`StatusMode<Group>`, `StatusBranch`, ...) because `%#Function#`
+alone has no background and would leave a hole in the bar: theme fg +
+`StatusLine` bg. They are rebuilt in a `ColorScheme` autocmd. The mode pill:
+`nvim_get_mode().mode:sub(1, 1)` looks up label + color in a table (`"\22"`
+= Ctrl-V, visual block); `\u{e0b6}` / `\u{e0b4}` are the rounded Nerd Font ends.
+Inactive windows get no `%#...#` at all (`active and x or ""`). `showmode`
+is off since the pill shows the mode; a `ModeChanged` autocmd runs
+`:redrawstatus` so the pill switches color at once.
 
 *render-markdown (2026-12-04):* the file is never changed. Treesitter
 (the `markdown` parsers ship with Neovim) finds headings, tables, checkboxes;

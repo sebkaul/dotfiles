@@ -183,8 +183,11 @@ Update this section at the end of every session.
   The user liked it ("pretty good"). Start page colors noted on #30.
 - **Plan (user, 2026-12-14): cutover (#28) next**, i.e. make nvim-new the
   default nvim. The user mostly opens nv now just to commit something.
-- **Next options:** #28 cutover (planned next); statusline colors from
-  theme groups (#26 leftover).
+- **Statusline colors done 2026-12-15 (#26 leftover):** mode pill (color per
+  mode, rounded ends) left, position pill right, project/branch/bold file/`[+]`
+  colored, all from theme groups (own `Status*` groups, rebuilt on
+  ColorScheme). Inactive windows plain. `showmode` off. #26 complete.
+- **Next options:** #28 cutover (planned next).
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.
