@@ -1,8 +1,0 @@
-require("config.options")
-require("config.keymaps")
-require("config.autocmds")
-require("plugins")
-require("config.lsp")
-require("config.todo")
-require("config.statusline")
-require("config.run")

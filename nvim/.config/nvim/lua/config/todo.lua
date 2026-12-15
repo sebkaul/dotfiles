@@ -4,7 +4,7 @@
 -- Done items move to the bottom (on toggle and on save).
 local float = require("config.float")
 
-local path = vim.fn.stdpath("data") .. "/todo.md" -- ~/.local/share/nvim-new/todo.md
+local path = vim.fn.stdpath("data") .. "/todo.md" -- ~/.local/share/nvim/todo.md
 local win = nil -- the open todo window, if any
 
 -- Open items first, then done ones. Each group keeps its order.

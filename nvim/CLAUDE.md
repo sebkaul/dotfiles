@@ -1,4 +1,4 @@
-# nvim-new — context for Claude
+# nvim — context for Claude
 
 Read `README.md` in this folder first: it has the goals, the step table and
 the Lua notes per step. This file is the part the README doesn't say: how we
@@ -27,10 +27,11 @@ work and where we left off.
   collapses them into one commit dated on the merge day.
 - After each step, update the README: the step table status, the Layout tree,
   and a "Lua and Neovim notes" paragraph for that step.
-- Run it with `nv` (`NVIM_APPNAME=nvim-new nvim`). Quick check that it loads
-  with no errors:
-  `NVIM_APPNAME=nvim-new nvim --headless -c 'qa'`
-- The old config (`../nvim`) must keep working until step 14 (cutover).
+- Run it with `nvim` (`nv` is an alias for it). Quick check that it loads
+  with no errors: `nvim --headless -c 'qa'`
+- The old config lives in `../nvim-old` (stowed to `~/.config/nvim-old`),
+  runs with `NVIM_APPNAME=nvim-old nvim`. Archive only; don't change it.
+- Commits after the cutover use the scope `feat(nvim): ...`.
 - This file and the README are kept out of `~` by `.stow-local-ignore`.
 
 ## Where we are
@@ -131,7 +132,7 @@ Update this section at the end of every session.
   The user pressed `o` in yazi expecting "create" (mini.files habit); in yazi
   `a` creates, `o` opens. Kept yazi's keys.
 - **Todo list done 2026-12-02:** `lua/config/todo.lua` (no plugin), `<leader>T`,
-  file in `~/.local/share/nvim-new/todo.md` (not in git; could move to the
+  file in `~/.local/share/nvim/todo.md` (not in git; could move to the
   private repo if the user wants it synced). `float.lua` now has
   `M.window(buf, size)`. The `row = lines - width` bug came back once when
   retyping; watch for it.
@@ -187,7 +188,13 @@ Update this section at the end of every session.
   mode, rounded ends) left, position pill right, project/branch/bold file/`[+]`
   colored, all from theme groups (own `Status*` groups, rebuilt on
   ColorScheme). Inactive windows plain. `showmode` off. #26 complete.
-- **Next options:** #28 cutover (planned next).
+- **Cutover (#28) done and committed 2026-12-15** (needed today so the
+  other PC can pull it).
+  Done: `nvim-new/` → `nvim/`, old config → `nvim-old/` (via
+  `git archive old-nvim-config:...`, tag pushed), data folders renamed,
+  `nvim/install.sh` (user wrote it: stow, packages, yazi, nv alias),
+  `nv` = `nvim`. Next: open the PR for #13 (merge commit!), then port to the
+  other PC (`git pull && nvim/install.sh`).
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.

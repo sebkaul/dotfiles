@@ -60,7 +60,7 @@ o.timeoutlen = 400 -- ms to wait for the rest of a key sequence (default 1000)
 -- Deliberately NOT set: `clipboard = "unnamedplus"`. Yank/delete stay in
 -- Neovim's own registers; the system clipboard (register +, via
 -- wl-copy/wl-paste) changes only when asked: "+y to copy, "+p to paste.
--- See nvim-new/docs/clipboard-and-registers.md.
+-- See nvim/docs/clipboard-and-registers.md.
 
 -- Dropped from the old config, because they are already the default in
 -- Neovim 0.10+ (check any of them with `:set <name>?` or `:verbose set <name>?`):

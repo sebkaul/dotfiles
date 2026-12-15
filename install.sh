@@ -28,7 +28,7 @@ fi
 
 packages=(
     hypr waybar ghostty tmux
-    zsh nvim nvim-new yazi zathura
+    zsh nvim yazi zathura
     git lazygit btop mpv fastfetch
     swaync rofi wlogout wofi nwg-dock
     fontconfig xkb gtk mimeapps
@@ -58,6 +58,6 @@ echo "       ~/dotfiles/sync-wallpapers.sh user@YOUR_SERVER"
 echo "  3. Install oh-my-zsh (if not already):"
 echo "       sh -c \"\$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\""
 echo "  4. Install tmux plugins: open tmux, press prefix + I"
-echo "  5. Install nvim plugins: open nvim (lazy.nvim runs automatically)"
+echo "  5. Install nvim: ~/dotfiles/nvim/install.sh (packages, yazi plugins), then open nvim (vim.pack downloads plugins)"
 echo "  6. Deploy root-owned system files (pacman reboot-pending hook) — needs root:"
 echo "       ~/dotfiles/install.sh --system"

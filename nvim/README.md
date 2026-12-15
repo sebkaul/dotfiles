@@ -1,11 +1,24 @@
-# nvim-new
+# nvim
 
 A Neovim config rebuilt from scratch, one step at a time, to learn Lua and
 Neovim internals instead of copying a prebuilt setup. Tracked in
 [#13](https://github.com/sebkaul/dotfiles/issues/13).
 
-The old config (`../nvim`, based on josean's setup with lazy.nvim) keeps working
-untouched until the cutover step. Both live side by side.
+Built as `nvim-new` next to the old config, then swapped in on 2026-12-15
+(cutover, step 14). The old config (josean's setup with lazy.nvim) is kept in
+`../nvim-old` and still runs with `NVIM_APPNAME=nvim-old nvim` (also tagged
+`old-nvim-config`).
+
+## New machine
+
+```bash
+cd ~/dotfiles && git pull
+nvim/install.sh     # stow nvim + clang-format, pacman packages, yazi plugins, nv alias
+nvim                # first start downloads the plugins and builds parsers; restart once
+```
+
+The script is safe to run again: `stow` keeps existing links, `--needed` skips
+installed packages, and the alias is only added when `~/.zshrc` has none.
 
 ## Dependencies
 
@@ -14,7 +27,7 @@ server, ...) are listed in `packages.txt`, official Arch repos only. On a new
 machine, or after adding a server:
 
 ```bash
-grep -Ev '^\s*(#|$)' ~/dotfiles/nvim-new/packages.txt | sudo pacman -S --needed -
+grep -Ev '^\s*(#|$)' ~/dotfiles/nvim/packages.txt | sudo pacman -S --needed -
 ```
 
 `--needed` skips what's already installed; `-` makes pacman read the package
@@ -24,17 +37,15 @@ startup (`lua/config/lsp.lua` checks `vim.fn.executable`).
 ## Running it
 
 ```bash
-nv            # alias for: NVIM_APPNAME=nvim-new nvim
+nvim          # or nv (alias for nvim)
 ```
 
-`NVIM_APPNAME` tells Neovim which folder name to use everywhere, so `nv` reads
-`~/.config/nvim-new` and keeps its plugins, undo history and state in
-`~/.local/share/nvim-new` and `~/.local/state/nvim-new`. Plain `nvim` is not
-affected.
+Config in `~/.config/nvim`; plugins, the todo list, undo history and state in
+`~/.local/share/nvim` and `~/.local/state/nvim`.
 
-This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
-`~/.config/nvim-new`. This README, `CLAUDE.md` and `docs/` are not linked
-(`.stow-local-ignore`).
+This folder is a Stow package: `stow nvim` links `.config/nvim` to
+`~/.config/nvim`. This README, `CLAUDE.md`, `docs/`, `packages.txt` and
+`install.sh` are not linked (`.stow-local-ignore`).
 
 ## Goals
 
@@ -51,7 +62,7 @@ This folder is a Stow package: `stow nvim-new` links `.config/nvim-new` to
 ## Layout
 
 ```
-.config/nvim-new/
+.config/nvim/
 ├── init.lua               entry point; only require()s modules, in order
 ├── .stylua.toml        stylua: 4 spaces, short functions may stay on one line
 ├── nvim-pack-lock.json    lockfile: exact plugin revisions (never edit by hand)
@@ -116,9 +127,9 @@ message.
 | 9    | [#23](https://github.com/sebkaul/dotfiles/issues/23) | Completion + snippets                | ✅ names only (LSP), Tab       |
 | 10   | [#24](https://github.com/sebkaul/dotfiles/issues/24) | Diagnostics, formatting, linting     | ✅                             |
 | 11   | [#25](https://github.com/sebkaul/dotfiles/issues/25) | Git integration                      | ✅ gitsigns, lazygit + yazi floats |
-| 12   | [#26](https://github.com/sebkaul/dotfiles/issues/26) | UI polish + extras review            | 🔨 extras ✅, theme next         |
+| 12   | [#26](https://github.com/sebkaul/dotfiles/issues/26) | UI polish + extras review            | ✅ statusline colors, start page |
 | 13   | [#27](https://github.com/sebkaul/dotfiles/issues/27) | C support                            | ✅ clangd, run/build keys; dap → wishlist |
-| 14   | [#28](https://github.com/sebkaul/dotfiles/issues/28) | Cutover: replace the old config      |                                |
+| 14   | [#28](https://github.com/sebkaul/dotfiles/issues/28) | Cutover: replace the old config      | ✅ 2026-12-15, old → `nvim-old` |
 
 ### Wishlist (after the core steps, no issues yet)
 
@@ -167,7 +178,7 @@ The system clipboard is not the default register (no `unnamedplus`): copy
 with `"+y`, paste with `"+p` (see `docs/clipboard-and-registers.md`).
 
 **3 – Plugins.** A plugin is a Git repo of Lua code. `vim.pack.add({ urls })`
-clones missing ones into `~/.local/share/nvim-new/site/pack/core/opt/` and
+clones missing ones into `~/.local/share/nvim/site/pack/core/opt/` and
 puts them on the runtimepath, which is why `require("tokyonight")` then works.
 Most plugins are configured with `require("name").setup({ options })`.
 `vim.cmd.colorscheme("x")` runs `:colorscheme x`. The lockfile pins each
@@ -259,7 +270,7 @@ A file-level `local win` remembers the window between key presses;
 `bufadd` + `bufload` open a file without showing it in the current window;
 Lua patterns need `%` before `- [ ]` (`%- %[x%]`); `vim.deep_equal` avoids
 rewriting an unchanged buffer. The list lives in `stdpath("data")`
-(`~/.local/share/nvim-new/todo.md`), outside the repo.
+(`~/.local/share/nvim/todo.md`), outside the repo.
 
 *Statusline (2026-12-03):* `statusline = "%!v:lua.require'config.statusline'.render()"`.
 `%!` = evaluate this and show the result, on every redraw. `render()` builds
@@ -371,6 +382,18 @@ In chooser mode yazi's Enter *chooses* a folder too, and `:edit folder` opened
 netrw; now a chosen folder reopens yazi inside it (`isdirectory`, and the
 function calls itself: `local function f` makes `f` visible in its own body).
 `mime:match("^(%w+)/")` is a Lua pattern (`%w` letter/digit, `%W` the opposite).
+
+*Cutover (2026-12-15, #28):* `git mv nvim-new nvim` and
+`git mv nvim/.config/nvim-new nvim/.config/nvim`. Gotcha met: `git rm -r nvim`
+left two ignored `*.bak` files, so the folder survived and `git mv nvim-new nvim`
+moved it *into* `nvim/` (a move onto an existing folder goes inside it).
+The old config came back as `nvim-old` with
+`git archive old-nvim-config:nvim/.config/nvim | tar -x -C ...` (a folder as it
+was at a tag, without touching the working tree). The data folders were
+renamed too (`~/.local/{share,state}/nvim-new` → `nvim`, the old ones →
+`nvim-old`), which is exactly where `NVIM_APPNAME=nvim-old` looks.
+`install.sh`: `set -euo pipefail` (stop on errors / unset variables / failed
+pipe parts), `$(...)` command output, `a || b` (b only if a failed), `>>` appends.
 
 ## Checking things
 

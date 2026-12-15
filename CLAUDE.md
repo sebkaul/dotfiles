@@ -11,7 +11,8 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each subdirectory i
 | `ghostty` | `~/.config/ghostty/` |
 | `tmux` | `~/.config/tmux/` |
 | `zsh` | `~/.zshrc`, `~/.zprofile`, `~/.p10k.zsh` |
-| `nvim` | `~/.config/nvim/` |
+| `nvim` | `~/.config/nvim/` (own config, vim.pack; setup: `nvim/install.sh`) |
+| `nvim-old` | `~/.config/nvim-old/` (previous lazy.nvim config, archive; `NVIM_APPNAME=nvim-old nvim`) |
 | `yazi` | `~/.config/yazi/` |
 | `zathura` | `~/.config/zathura/` |
 | `git` | `~/.gitconfig` |
@@ -54,7 +55,7 @@ git clone https://github.com/sebkaul/dotfiles-private.git ~/dotfiles/private
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 #    tmux plugins — open tmux, press: prefix + I
 #    yazi plugins — ya pkg install
-#    nvim plugins  — open nvim (lazy.nvim auto-installs)
+#    nvim          — nvim/install.sh, then open nvim (vim.pack downloads plugins)
 ```
 
 ## First machine — migrating existing configs
