@@ -172,23 +172,26 @@ local function page(self)
     local projects = #dashboard.sections.projects({ limit = 5 })
 
     -- Count the lines of every part. (x > 0 and 1 or 0) = 1 if there is a title, else 0.
-    local cat_lines = cat.height + 2 -- the GIF, the thick line under it, one empty line
+    local cat_lines = cat.height + 1 -- the GIF and the thick line under it
     local header_lines = #header -- the big letters
     local list_lines = (1 + (files > 0 and 1 or 0) + files + 1) -- line, title, files, empty line
         + (1 + (projects > 0 and 1 or 0) + projects + 1)
     local key_lines = 4 -- line, two rows of keys, line
-    local free = self._size.height - 1 - header_lines - list_lines - key_lines -- 1 = top margin
+    local free = self._size.height - header_lines - list_lines - key_lines
 
     local show_cat = free >= cat_lines
     if show_cat then
         free = free - cat_lines
     end
 
-    local sections = { { text = "" } } -- top margin: one empty line
+    -- No top margin: the GIF's own first row is empty anyway.
+    -- local sections = { { text = "" } } -- top margin: one empty line
+    local sections = {}
     if show_cat then
         table.insert(sections, cat)
         -- A thick line under the cat, fading in the file names' color.
-        table.insert(sections, fade_line("━", "SnacksDashboardFile", 1))
+        -- padding 0: NEOVIM sits right under it (was 1 = an empty line between)
+        table.insert(sections, fade_line("━", "SnacksDashboardFile", 0))
     end
     for row = 1, #header do
         table.insert(sections, header_row(row))
