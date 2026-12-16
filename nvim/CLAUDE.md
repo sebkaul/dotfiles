@@ -175,8 +175,9 @@ Update this section at the end of every session.
   cyan -> bottom row blue, shadow chars darker), recent files + projects (5
   each) between dashed fading lines, keys as 2 compact rows pinned to the
   bottom (`hidden = true` items + `key_rows`). `sections = { page }`: page()
-  computes the layout from the window height; the cat is left out when it
-  doesn't fit (needs ~50 lines). Fades blend theme groups toward
+  computes the layout from the window height; when the cat doesn't fit, the
+  lists shrink 5 -> 2 first (2026-12-16, Ghostty not fullscreen ~45 lines), the
+  cat is left out below ~43 lines. Fades blend theme groups toward
   `vim.g.theme_bg` (saved in colorscheme.lua before transparency clears it).
   chafa gotchas: `--probe off` (froze), `--animate on --duration inf` (pipe =
   plays once), `| sed` ESC[u -> ESC[H (nv's terminal ignores restore cursor).

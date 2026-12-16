@@ -9,7 +9,7 @@ conform.setup({
     -- A list, because some filetypes could chain several (run one after the other).
     formatters_by_ft = {
         lua = { "stylua" },
-        python = { "ruff_format" },
+        python = { "ruff_organize_imports", "ruff_format" },
         sh = { "shfmt" },
         bash = { "shfmt" },
         javascript = { "prettier" },

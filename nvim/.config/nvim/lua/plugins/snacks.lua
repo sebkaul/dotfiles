@@ -95,25 +95,25 @@ end
 -- Start page layout ------------------------------------------------------------------------
 -- The animated cat (chafa draws the GIF with colored characters).
 local cat = {
-        section = "terminal",
-        -- Animated GIF as colored characters (chafa). It lives in the config folder,
-        -- so it's in the dotfiles and on every machine.
-        -- --probe off:      don't ask the terminal what it supports (nv's
-        --                   terminal never fully answers, so chafa froze on frame 1)
-        -- --symbols vhalf:  only half blocks (▀): 2 clean "pixels" per cell
-        -- --colors full:    true colors (nv tells jobs it has only 256)
-        -- --animate on:     keep animating, even though the output goes into a pipe
-        -- --duration inf:   loop forever (into a pipe, chafa plays it once)
-        -- | sed ...:         chafa jumps back to the top for every frame with
-        --                   "restore cursor" (ESC[u), which nv's terminal ignores; sed
-        --                   swaps it for "cursor to top-left" (ESC[H). -u = no buffering.
-        cmd = "chafa --probe off --animate on --duration inf --format symbols --symbols vhalf --colors full --size 44x22 "
-            .. vim.fn.shellescape(vim.fn.stdpath("config") .. "/assets/dashboard.gif")
-            .. [[ | sed -u 's/\x1b\[u/\x1b[H/g']],
-        height = 22, -- rows the page reserves for it (same as --size)
-        width = 44,
-        indent = 8, -- center it: the page is 60 wide (snacks default), (60 - 44) / 2
-        ttl = 0, -- no cache: a cached GIF would be one frozen frame
+    section = "terminal",
+    -- Animated GIF as colored characters (chafa). It lives in the config folder,
+    -- so it's in the dotfiles and on every machine.
+    -- --probe off:      don't ask the terminal what it supports (nv's
+    --                   terminal never fully answers, so chafa froze on frame 1)
+    -- --symbols vhalf:  only half blocks (▀): 2 clean "pixels" per cell
+    -- --colors full:    true colors (nv tells jobs it has only 256)
+    -- --animate on:     keep animating, even though the output goes into a pipe
+    -- --duration inf:   loop forever (into a pipe, chafa plays it once)
+    -- | sed ...:         chafa jumps back to the top for every frame with
+    --                   "restore cursor" (ESC[u), which nv's terminal ignores; sed
+    --                   swaps it for "cursor to top-left" (ESC[H). -u = no buffering.
+    cmd = "chafa --probe off --animate on --duration inf --format symbols --symbols vhalf --colors full --size 44x22 "
+        .. vim.fn.shellescape(vim.fn.stdpath("config") .. "/assets/dashboard.gif")
+        .. [[ | sed -u 's/\x1b\[u/\x1b[H/g']],
+    height = 22, -- rows the page reserves for it (same as --size)
+    width = 44,
+    indent = 8, -- center it: the page is 60 wide (snacks default), (60 - 44) / 2
+    ttl = 0, -- no cache: a cached GIF would be one frozen frame
 }
 
 -- "NEOVIM" in big letters (the "ANSI Shadow" font, like the old NV header): a terminal
@@ -167,20 +167,33 @@ end
 -- If even the cat doesn't fit, it's left out (a cut-off GIF looks broken).
 local function page(self)
     local dashboard = require("snacks").dashboard
-    -- How many files and projects will be listed (the same functions snacks uses below).
-    local files = #dashboard.sections.recent_files({ limit = 5 })()
-    local projects = #dashboard.sections.projects({ limit = 5 })
-
     -- Count the lines of every part. (x > 0 and 1 or 0) = 1 if there is a title, else 0.
     local cat_lines = cat.height + 1 -- the GIF and the thick line under it
     local header_lines = #header -- the big letters
-    local list_lines = (1 + (files > 0 and 1 or 0) + files + 1) -- line, title, files, empty line
-        + (1 + (projects > 0 and 1 or 0) + projects + 1)
     local key_lines = 4 -- line, two rows of keys, line
-    local free = self._size.height - header_lines - list_lines - key_lines
 
+    -- Free lines left when each list shows at most `limit` entries.
+    -- (The same functions snacks uses below, so the counts match what it draws.)
+    local function free_lines(limit)
+        local files = #dashboard.sections.recent_files({ limit = limit })()
+        local projects = #dashboard.sections.projects({ limit = limit })
+        local list_lines = (1 + (files > 0 and 1 or 0) + files + 1) -- line, title, files, empty line
+            + (1 + (projects > 0 and 1 or 0) + projects + 1)
+        return self._size.height - header_lines - list_lines - key_lines
+    end
+
+    -- Keep the cat as long as possible: in a shorter window (e.g. not fullscreen,
+    -- waybar visible) first shorten the lists 5 -> 4 -> 3 -> 2. Only below that, drop the cat.
+    local limit = 5
+    while limit > 2 and free_lines(limit) < cat_lines do
+        limit = limit - 1
+    end
+    local free = free_lines(limit)
     local show_cat = free >= cat_lines
-    if show_cat then
+    if not show_cat then
+        limit = 5 -- no cat: room for the full lists again
+        free = free_lines(limit)
+    else
         free = free - cat_lines
     end
 
@@ -199,10 +212,10 @@ local function page(self)
     -- Thinner dashed lines split the lists, each list with an icon in its title.
     table.insert(sections, fade_line("╌"))
     table.insert(sections, { icon = " ", title = "Recent files" })
-    table.insert(sections, { section = "recent_files", limit = 5, indent = 2, padding = 1 })
+    table.insert(sections, { section = "recent_files", limit = limit, indent = 2, padding = 1 })
     table.insert(sections, fade_line("╌"))
     table.insert(sections, { icon = " ", title = "Projects" })
-    table.insert(sections, { section = "projects", limit = 5, indent = 2, padding = 1 })
+    table.insert(sections, { section = "projects", limit = limit, indent = 2, padding = 1 })
     if free > 0 then -- the gap: one empty line + (free - 1) lines of padding
         table.insert(sections, { text = "", padding = free - 1 })
     end
@@ -223,7 +236,9 @@ vim.api.nvim_create_autocmd("User", {
     callback = function()
         for _, win in ipairs(vim.api.nvim_list_wins()) do
             if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "snacks_dashboard" then
-                vim.api.nvim_win_call(win, function() vim.fn.winrestview({ topline = 1 }) end)
+                vim.api.nvim_win_call(win, function()
+                    vim.fn.winrestview({ topline = 1 })
+                end)
             end
         end
     end,
