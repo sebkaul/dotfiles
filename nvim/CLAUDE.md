@@ -196,6 +196,13 @@ Update this section at the end of every session.
   `nvim/install.sh` (user wrote it: stow, packages, yazi, nv alias),
   `nv` = `nvim`. Next: open the PR for #13 (merge commit!), then port to the
   other PC (`git pull && nvim/install.sh`).
+- **Python diagnostics 2026-12-16:** pyright typeCheckingMode off (wrong
+  errors from sympy/scipy types), tagged hints kept on purpose (user wants to
+  see unused variables; `_` prefix silences intentional ones; the
+  `disableTaggedhints` line is commented out, the user's choice). Imports sorted
+  on save (`ruff_organize_imports`). Note: commit 3710d7a accidentally included
+  the user's half-typed pyright/format edits (Claude ran `git add nvim`); stage
+  specific paths when the user is mid-edit.
 - **Non-breaking spaces keep appearing, most likely when the user pastes code
   from Claude's output.** Fix: a `BufWritePre` autocmd replacing U+00A0 with
   spaces. Prefer giving code the user can paste anyway, but don't rely on it.

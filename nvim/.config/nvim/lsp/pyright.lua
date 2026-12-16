@@ -14,7 +14,7 @@ return {
         },
         pyright = {
             -- No "x is not accessed" hints (e.g. lambda paramters scipy requires)
-            disableTaggedhints = true,
+            -- disableTaggedhints = true,
         },
     },
 }

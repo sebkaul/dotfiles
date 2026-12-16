@@ -265,6 +265,15 @@ how problems are shown; the statusline flag is `%{% expr %}` with
 `v:lua.` calling Lua from Vimscript. lua_ls warns about unknown *globals*,
 not about misspelled *fields* (`vim.fn.x`): use `K` on new names.
 
+*Python diagnostics tuned (2026-12-16):* pyright's type checking is off
+(`settings.python.analysis.typeCheckingMode = "off"` in `lsp/pyright.lua`):
+sympy/scipy ship imprecise types, which gave wrong errors (`.cross` on a
+Matrix, `val, err = dblquad(...)`). Off still warns about unresolved imports
+and undefined names; a project can turn it back on with `[tool.pyright]` in its
+`pyproject.toml`. The "x is not accessed" hints stay: name a parameter you don't
+need `_` or `_x` (Python's "unused on purpose") and the hint goes away. conform
+runs `ruff_organize_imports` before `ruff_format`, so imports get sorted on save.
+
 *Todo list (2026-12-02):* `lua/config/todo.lua`, about 50 lines, no plugin.
 A file-level `local win` remembers the window between key presses;
 `bufadd` + `bufload` open a file without showing it in the current window;
