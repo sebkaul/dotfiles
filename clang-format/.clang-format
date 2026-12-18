@@ -1,0 +1,5 @@
+# C/C++ style for clang-format (clangd uses it to format on save).
+# Stowed to ~/.clang-format: covers every file under ~, unless a project has its own .clang-format
+# (the nearest one up the folder tree wins).
+BasedOnStyle: LLVM # the default style...
+IndentWidth: 4 # ... but 4 spaces, like the rest of the config

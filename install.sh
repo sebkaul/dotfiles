@@ -33,7 +33,7 @@ packages=(
     swaync rofi wlogout wofi nwg-dock
     fontconfig xkb gtk mimeapps
     local-bin local-applications
-    opencode syscheck
+    opencode syscheck clang-format
 )
 # Note: wallpapers are NOT stowed — run ./sync-wallpapers.sh user@server to populate ~/Wallpapers/
 
@@ -58,6 +58,8 @@ echo "       ~/dotfiles/sync-wallpapers.sh user@YOUR_SERVER"
 echo "  3. Install oh-my-zsh (if not already):"
 echo "       sh -c \"\$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)\""
 echo "  4. Install tmux plugins: open tmux, press prefix + I"
-echo "  5. Install nvim plugins: open nvim (lazy.nvim runs automatically)"
+echo "  5. nvim: installs its packages, then opens nvim (vim.pack downloads plugins):"
+echo "       grep -Ev '^\s*(#|$)' ~/dotfiles/nvim/packages.txt | sudo pacman -S --needed -"
+echo "       ya pkg install # yazi plugins"
 echo "  6. Deploy root-owned system files (pacman reboot-pending hook) — needs root:"
 echo "       ~/dotfiles/install.sh --system"

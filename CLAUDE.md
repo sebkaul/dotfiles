@@ -11,11 +11,13 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/). Each subdirectory i
 | `ghostty` | `~/.config/ghostty/` |
 | `tmux` | `~/.config/tmux/` |
 | `zsh` | `~/.zshrc`, `~/.zprofile`, `~/.p10k.zsh` |
-| `nvim` | `~/.config/nvim/` |
+| `nvim` | `~/.config/nvim/` (own config, vim.pack; packages in `nvim/packages.txt`) |
+| `nvim-old` | `~/.config/nvim-old/` (previous lazy.nvim config, archive; `NVIM_APPNAME=nvim-old nvim`) |
 | `yazi` | `~/.config/yazi/` |
 | `zathura` | `~/.config/zathura/` |
 | `git` | `~/.gitconfig` |
 | `lazygit` | `~/.config/lazygit/` |
+| `clang-format` | `~/.clang-format` (C/C++ style: LLVM, 4 spaces; clangd formats with it) |
 | `btop` | `~/.config/btop/` |
 | `mpv` | `~/.config/mpv/` |
 | `fastfetch` | `~/.config/fastfetch/` |
@@ -52,7 +54,8 @@ git clone https://github.com/sebkaul/dotfiles-private.git ~/dotfiles/private
 #    oh-my-zsh:
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 #    tmux plugins — open tmux, press: prefix + I
-#    nvim plugins  — open nvim (lazy.nvim auto-installs)
+#    yazi plugins — ya pkg install
+#    nvim          — pacman packages from nvim/packages.txt, ya pkg install, then open nvim
 ```
 
 ## First machine — migrating existing configs
@@ -163,6 +166,7 @@ stow -D myapp      # removes symlinks, real files stay in dotfiles/
 |---|---|
 | `monitors.conf`, `workspaces.conf` | Machine-specific display/workspace setup |
 | `tmux/plugins/` | Installed at runtime by TPM |
+| `yazi/plugins/` | Installed from `yazi/.config/yazi/package.toml` with `ya pkg install` |
 | `private/` | Separate private GitHub repo — never part of this public repo |
 | `~/Wallpapers/` | Synced from server via `sync-wallpapers.sh` — binary blobs don't belong in git |
 | Browser profiles (Brave, Firefox) | User data, not config |

@@ -1,0 +1,86 @@
+# Everything nvim needs from the Arch repos (official repos only, no AUR).
+# Install or catch up on a machine (skips what's already installed):
+#
+#   grep -Ev '^\s*(#|$)' ~/dotfiles/nvim/packages.txt | sudo pacman -S --needed -
+#
+# One package per line; `#` starts a comment. Keep it in sync when adding a
+# server to lua/config/lsp.lua or a tool a plugin calls.
+
+# Core -----------------------------------------------------------------------
+neovim
+git
+wl-clipboard
+# treesitter: compiles parsers
+tree-sitter-cli
+gcc
+curl
+tar
+# fzf-lua: the finder itself, file search, text search
+fzf
+fd
+ripgrep
+
+# Language servers (lsp/<name>.lua) ------------------------------------------
+# lua_ls
+lua-language-server
+# pyright, plus ruff (linter as a server: lsp/ruff.lua; also formats, see below)
+pyright
+# ts_ls (needs typescript)
+typescript-language-server
+typescript
+# html, cssls, jsonls
+vscode-html-languageserver
+vscode-css-languageserver
+vscode-json-languageserver
+# bashls, plus its checker
+bash-language-server
+shellcheck
+# clangd (C/C++)
+clang
+# rust_analyzer
+rust-analyzer
+# gopls (pulls in go)
+gopls
+# yamlls
+yaml-language-server
+# taplo (TOML)
+taplo-cli
+# marksman (Markdown)
+marksman
+# texlab (LaTeX)
+texlab
+# tinymist (Typst)
+tinymist
+# dockerls
+dockerfile-language-server
+
+# Git (lua/plugins/git.lua): gitsigns uses git (Core); <leader>gg opens lazygit
+lazygit
+
+# File explorer (<leader>ee): yazi in a float; `file` tells PDF/image/text apart
+yazi
+file
+
+# LaTeX (lua/plugins/latex.lua): VimTeX builds with latexmk (in binextra),
+# zathura shows the PDF (mupdf backend, with SyncTeX for Ctrl+click)
+texlive-basic
+texlive-latex
+texlive-latexrecommended
+texlive-binextra
+zathura
+zathura-pdf-mupdf
+
+# Images (lua/plugins/snacks.lua): snacks.image converts formats with `magick`
+imagemagick
+# Start page GIF (snacks dashboard): chafa draws it with colored characters
+chafa
+
+# Databases (lua/plugins/database.lua): dadbod calls the normal CLI clients
+sqlite
+mariadb-clients
+
+# Formatters (lua/plugins/format.lua)
+stylua
+ruff
+prettier
+shfmt
