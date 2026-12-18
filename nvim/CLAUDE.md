@@ -193,9 +193,11 @@ Update this section at the end of every session.
   other PC can pull it).
   Done: `nvim-new/` → `nvim/`, old config → `nvim-old/` (via
   `git archive old-nvim-config:...`, tag pushed), data folders renamed,
-  `nvim/install.sh` (user wrote it: stow, packages, yazi, nv alias),
+  `nvim/install.sh` (user wrote it; deleted again 2026-12-18, #31: root
+  `install.sh` checklist step 5 has the packages + yazi lines),
   `nv` = `nvim`. Next: open the PR for #13 (merge commit!), then port to the
-  other PC (`git pull && nvim/install.sh`).
+  other PC (done 2026-12-15). Main merged into the branch 2026-12-17
+  (yazi foliate conflict); PR planned for 2026-12-19.
 - **Python diagnostics 2026-12-16:** pyright typeCheckingMode off (wrong
   errors from sympy/scipy types), tagged hints kept on purpose (user wants to
   see unused variables; `_` prefix silences intentional ones; the

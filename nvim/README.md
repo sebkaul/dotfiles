@@ -13,12 +13,14 @@ Built as `nvim-new` next to the old config, then swapped in on 2026-12-15
 
 ```bash
 cd ~/dotfiles && git pull
-nvim/install.sh     # stow nvim + clang-format, pacman packages, yazi plugins, nv alias
+./install.sh        # stows every package, nvim and clang-format included
+grep -Ev '^\s*(#|$)' nvim/packages.txt | sudo pacman -S --needed -
+ya pkg install      # yazi plugins
 nvim                # first start downloads the plugins and builds parsers; restart once
 ```
 
-The script is safe to run again: `stow` keeps existing links, `--needed` skips
-installed packages, and the alias is only added when `~/.zshrc` has none.
+The `nv` alias comes with the stowed `.zshrc`. (A separate `nvim/install.sh`
+existed for a few days; dropped in #31, the root `install.sh` lists these steps.)
 
 ## Dependencies
 
@@ -44,8 +46,7 @@ Config in `~/.config/nvim`; plugins, the todo list, undo history and state in
 `~/.local/share/nvim` and `~/.local/state/nvim`.
 
 This folder is a Stow package: `stow nvim` links `.config/nvim` to
-`~/.config/nvim`. This README, `CLAUDE.md`, `docs/`, `packages.txt` and
-`install.sh` are not linked (`.stow-local-ignore`).
+`~/.config/nvim`. This README, `CLAUDE.md`, `docs/` and `packages.txt` are not linked (`.stow-local-ignore`).
 
 ## Goals
 
@@ -401,6 +402,13 @@ The old config came back as `nvim-old` with
 was at a tag, without touching the working tree). The data folders were
 renamed too (`~/.local/{share,state}/nvim-new` → `nvim`, the old ones →
 `nvim-old`), which is exactly where `NVIM_APPNAME=nvim-old` looks.
+Second gotcha (found 2026-12-18): nvim-treesitter links each language's
+queries with an *absolute* path (`site/queries/bash -> ~/.local/share/nvim-new/...`),
+so renaming the data folder broke them: the parser loaded but nothing was
+colored (Python, JS/TS, HTML, CSS, bash, JSON; Lua/C/Markdown ship with Neovim
+and were fine). Fixed by repointing the links. On a machine with the same
+problem: `rm -rf ~/.local/share/nvim/site/{parser,queries}` and restart nvim
+(it reinstalls them). `find DIR -xtype l` lists broken links.
 `install.sh`: `set -euo pipefail` (stop on errors / unset variables / failed
 pipe parts), `$(...)` command output, `a || b` (b only if a failed), `>>` appends.
 

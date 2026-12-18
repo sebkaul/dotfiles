@@ -1,7 +1,6 @@
 # Everything nvim needs from the Arch repos (official repos only, no AUR).
 # Install or catch up on a machine (skips what's already installed):
 #
-#   ~/dotfiles/nvim/install.sh
 #   grep -Ev '^\s*(#|$)' ~/dotfiles/nvim/packages.txt | sudo pacman -S --needed -
 #
 # One package per line; `#` starts a comment. Keep it in sync when adding a
